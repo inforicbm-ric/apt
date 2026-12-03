@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartamento Exclusivo à Venda — Residencial Panorâmico</title>
+  <meta name="description" content="Apartamento impecável à venda com sala integrada, cozinha/lavanderia planejadas, escritório privativo, quarto aconchegante, banheiro moderno e garagem." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121212',
+            charcoal: '#1C1B1A',
+            alabaster: '#F9F8F6',
+            sand: '#EFECE6',
+            champagne: '#C5A059',
+            champagneDark: '#A6823E',
+            muted: '#6E6A63'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+
+    @keyframes kenburns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.06) translate(-0.5%, -0.5%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .animate-kenburns {
+      animation: kenburns 24s ease-in-out infinite;
+    }
+
+    .glass-nav {
+      background: rgba(18, 18, 18, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    .room-card img {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .room-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .edit-overlay { display: none; }
+    body.edit-mode .edit-overlay { display: flex; }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased selection:bg-champagne selection:text-white">
+
+  <!-- TOP NAVIGATION (MENU SANDUÍCHE EM TELAS < 1280px / XL) -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-6 md:px-12 text-white">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <span class="w-9 h-9 shrink-0 rounded-full border border-champagne/70 flex items-center justify-center text-champagne font-serif text-lg group-hover:bg-champagne group-hover:text-obsidian transition-colors">A</span>
+        <div class="min-w-0">
+          <span class="font-serif text-base sm:text-lg tracking-wide block leading-tight">APARTAMENTO A VENDA</span>
+          <span class="text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.25em] text-white/70 block leading-tight mt-0.5">Condominio João Sacchetti</span>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-7 text-sm font-medium tracking-wide text-white/85">
+        <a href="#edificio" class="hover:text-champagne transition-colors whitespace-nowrap">O Condomínio</a>
+        <a href="#ambientes" class="hover:text-champagne transition-colors whitespace-nowrap">Ambientes</a>
+        <a href="#diferenciais" class="hover:text-champagne transition-colors whitespace-nowrap">Diferenciais</a>
+        <a href="#localizacao" class="hover:text-champagne transition-colors whitespace-nowrap">Localização</a>
+        <a href="#vista-janela" class="hover:text-champagne transition-colors whitespace-nowrap">Vista da Janela</a>
+        <a href="#contato" class="hover:text-champagne transition-colors whitespace-nowrap">Agendar Visita</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="#contato" class="hidden sm:inline-flex bg-champagne hover:bg-champagneDark text-obsidian font-semibold text-sm px-5 py-2.5 rounded-full transition-all shadow-lg shadow-champagne/20 whitespace-nowrap">
+          Tenho Interesse
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir ou fechar menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          onclick="toggleMobileMenu()"
+          class="xl:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex flex-col items-center justify-center gap-1.5 transition-all"
+        >
+          <span id="hamburger-line-1" class="w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+          <span id="hamburger-line-2" class="w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+          <span id="hamburger-line-3" class="w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- DRAWER DO MENU SANDUÍCHE -->
+    <div id="mobile-drawer" class="xl:hidden hidden mt-3 max-w-7xl mx-auto">
+      <nav aria-label="Menu principal" class="rounded-2xl bg-[#161514]/95 backdrop-blur-xl border border-white/15 p-4 shadow-2xl flex flex-col divide-y divide-white/10 text-sm font-medium text-white/90">
+        <a href="#inicio" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>Início</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#edificio" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>O Condomínio</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#ambientes" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>Ambientes</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#diferenciais" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>Diferenciais</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#localizacao" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>Localização</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#vista-janela" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>Vista da Janela</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#contato" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>Agendar Visita</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER COM A FOTO DA FACHADA -->
+  <section id="inicio" class="relative min-h-screen flex items-center pb-20 md:pb-24 pt-28 md:pt-32 overflow-hidden bg-obsidian text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        id="img-hero"
+        src="img/fachada-edificio.jpg"
+        alt="Vista completa do condomínio residencial"
+        class="w-full h-full object-cover object-center animate-kenburns"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-obsidian/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/45 via-transparent to-obsidian/80"></div>
+    </div>
+
+    <label class="edit-overlay absolute top-24 right-6 z-30 bg-champagne text-obsidian font-semibold text-xs px-4 py-2 rounded-full cursor-pointer shadow-xl items-center gap-2 hover:bg-white transition">
+      📷 Trocar Foto da Capa
+      <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-hero', 'img-edificio')" />
+    </label>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold leading-[1.15] tracking-tight mb-12 sm:mb-14 max-w-4xl mx-auto">
+          Conforto, natureza e <span class="italic text-champagne font-normal">tranquilidade</span> em cada detalhe.
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7 mb-16 sm:mb-20">
+          <a href="#ambientes" class="bg-champagne hover:bg-champagneDark text-obsidian font-semibold px-8 py-4 rounded-full transition-all flex items-center gap-2.5 shadow-xl shadow-champagne/20">
+            Explorar os Ambientes
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#edificio" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-medium px-8 py-4 rounded-full transition-all">
+            Conhecer o Condomínio
+          </a>
+        </div>
+
+        <!-- FAIXA DE DESTAQUES EM ÍCONES COM RESPIRO AMPLIADO -->
+        <div class="rounded-3xl bg-[#141413]/90 backdrop-blur-md border border-white/10 px-7 py-9 sm:px-12 sm:py-11 shadow-2xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-10 items-start justify-items-center text-center">
+            <!-- 1. PAVIMENTO -->
+            <div class="w-full flex flex-col items-center lg:pr-7 lg:border-r lg:border-white/10">
+              <div class="w-12 h-12 rounded-2xl bg-champagne/15 border border-champagne/30 text-champagne flex items-center justify-center mb-4 shadow-inner">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 20V6a2 2 0 012-2h8a2 2 0 012 2v14M16 10h2a2 2 0 012 2v8M2 20h20M8 8h4M8 12h4M8 16h4" />
+                </svg>
+              </div>
+              <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/55 font-semibold mb-2">PAVIMENTO</span>
+              <p class="font-serif text-lg sm:text-xl text-white font-normal leading-snug">4º andar</p>
+            </div>
+
+            <!-- 2. METRAGEM -->
+            <div class="w-full flex flex-col items-center lg:px-6 lg:border-r lg:border-white/10">
+              <div class="w-12 h-12 rounded-2xl bg-champagne/15 border border-champagne/30 text-champagne flex items-center justify-center mb-4 shadow-inner">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" />
+                </svg>
+              </div>
+              <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/55 font-semibold mb-2">ÁREA PRIVATIVA</span>
+              <p class="font-serif text-lg sm:text-xl text-white font-normal leading-snug">Metragem: 65 m²</p>
+            </div>
+
+            <!-- 3. CONSERVAÇÃO -->
+            <div class="w-full flex flex-col items-center lg:px-6 lg:border-r lg:border-white/10">
+              <div class="w-12 h-12 rounded-2xl bg-champagne/15 border border-champagne/30 text-champagne flex items-center justify-center mb-4 shadow-inner">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                </svg>
+              </div>
+              <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/55 font-semibold mb-2">CONSERVAÇÃO</span>
+              <p class="font-sans text-base sm:text-lg text-white font-semibold leading-snug tracking-tight whitespace-nowrap">Pronto para Morar</p>
+            </div>
+
+            <!-- 4. DOCUMENTAÇÃO -->
+            <div class="w-full flex flex-col items-center lg:pl-7">
+              <div class="w-12 h-12 rounded-2xl bg-champagne/20 border border-champagne/50 text-champagne flex items-center justify-center mb-4 shadow-inner">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.25l2 2 4-4.5M12 3.5l7 3v5.5c0 4.5-2.95 8.1-7 9.5-4.05-1.4-7-5-7-9.5V6.5l7-3z" />
+                </svg>
+              </div>
+              <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold mb-2">DOCUMENTAÇÃO</span>
+              <p class="font-sans text-base sm:text-lg text-white font-semibold leading-snug tracking-tight">100% Regularizada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DO CONDOMÍNIO INTEIRO & VISÃO AÉREA -->
+  <section id="edificio" class="pt-10 pb-20 md:pt-12 md:pb-28 px-6 md:px-12 bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Visão Externa & Condomínio</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight mb-4">
+          O condominio
+        </h2>
+        <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+          Segurança e praticidade no dia a dia: perímetro do condomínio totalmente murado, portão automatizado com abertura e fechamento por controle remoto e interfone sem fio via celular, tudo em uma rua tranquila, ensolarada e cercada por áreas verdes.
+        </p>
+      </div>
+
+      <!-- Slideshow estilo galeria com contador e faixa de miniaturas inferior -->
+      <div class="reveal">
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-charcoal">
+          <div class="relative aspect-[16/9] max-h-[68vh] w-full overflow-hidden bg-obsidian">
+            <img
+              id="condo-slide-main"
+              src="img/fachada-edificio.jpg"
+              alt="Fachada e perímetro murado do condomínio"
+              class="w-full h-full object-cover object-center transition-opacity duration-300 cursor-zoom-in"
+              onclick="openBuildingLightbox(currentCondoSlide)"
+            />
+
+            <!-- Contador central inferior estilo referência -->
+            <div
+              id="condo-slide-counter"
+              class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-white text-xs sm:text-sm font-semibold tracking-wider shadow-lg">
+              1 / 3
+            </div>
+
+            <!-- Botões anterior / próxima -->
+            <button
+              type="button"
+              onclick="changeCondoSlide(-1)"
+              aria-label="Foto anterior do condomínio"
+              class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-champagne text-white hover:text-obsidian border border-white/15 flex items-center justify-center text-xl transition-all shadow-lg">
+              ‹
+            </button>
+
+            <button
+              type="button"
+              onclick="changeCondoSlide(1)"
+              aria-label="Próxima foto do condomínio"
+              class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-champagne text-white hover:text-obsidian border border-white/15 flex items-center justify-center text-xl transition-all shadow-lg">
+              ›
+            </button>
+
+            <label class="edit-overlay absolute top-4 right-4 z-20 bg-champagne text-obsidian font-semibold text-xs px-3.5 py-1.5 rounded-full cursor-pointer shadow-lg items-center gap-1.5">
+              📷 Trocar Foto Atual
+              <input type="file" accept="image/*" class="hidden" onchange="replaceCurrentCondoPhoto(event)" />
+            </label>
+          </div>
+
+          <!-- Faixa inferior de miniaturas -->
+          <div class="bg-[#151413] border-t border-white/10 px-4 py-3.5">
+            <div id="condo-thumbs" class="flex items-center justify-center gap-3 overflow-x-auto pb-1">
+              <button
+                type="button"
+                onclick="setCondoSlide(0)"
+                data-condo-thumb="0"
+                class="condo-thumb relative shrink-0 w-28 sm:w-36 aspect-[16/10] rounded-lg overflow-hidden border-2 border-champagne ring-2 ring-champagne/30 transition-all">
+                <img
+                  id="img-edificio"
+                  src="img/fachada-edificio.jpg"
+                  alt="Miniatura Fachada & Perímetro Murado"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <button
+                type="button"
+                onclick="setCondoSlide(1)"
+                data-condo-thumb="1"
+                class="condo-thumb relative shrink-0 w-28 sm:w-36 aspect-[16/10] rounded-lg overflow-hidden border-2 border-white/15 opacity-60 hover:opacity-100 transition-all">
+                <img
+                  id="img-aerea"
+                  src="img/vista-aerea.jpg"
+                  alt="Miniatura Vista Aérea & Implantação"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <button
+                type="button"
+                onclick="setCondoSlide(2)"
+                data-condo-thumb="2"
+                class="condo-thumb relative shrink-0 w-28 sm:w-36 aspect-[16/10] rounded-lg overflow-hidden border-2 border-white/15 opacity-60 hover:opacity-100 transition-all">
+                <img
+                  id="img-entorno"
+                  src="img/vista-entorno.jpg"
+                  alt="Miniatura Vista da Rua & Entorno"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O QUE ESTÁ INCLUSO NO VALOR DO CONDOMÍNIO (ESTILO CARDS INTERATIVOS DO ANEXO) -->
+      <div class="mt-14 reveal">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] uppercase tracking-[0.22em] text-white/80 font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-champagne"></span>
+            <span>Taxa Condominial • R$ 267/mês</span>
+          </div>
+          <p class="text-white/65 text-sm">
+            Veja o que está incluso no valor do condominio.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="condo-included-cards">
+          <!-- Card 1: Água do apt -->
+          <div class="condo-acc-card rounded-2xl bg-charcoal/95 border border-white/10 hover:border-champagne/40 transition-all shadow-xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleCondoAcc(this)"
+              aria-expanded="false"
+              class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.25c-3.75 4.6-6.25 7.9-6.25 11.1a6.25 6.25 0 1012.5 0c0-3.2-2.5-6.5-6.25-11.1z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">Água do apt</h4>
+                  <p class="text-white/65 text-xs sm:text-sm truncate sm:whitespace-normal">Abastecimento de água já incorporado na cota mensal.</p>
+                </div>
+              </div>
+              <span class="condo-acc-arrow shrink-0 text-white/60 text-xs transition-transform duration-300">▼</span>
+            </button>
+            <div class="condo-acc-body hidden px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-white/75 border-t border-white/5">
+              <p class="pt-3.5 leading-relaxed">
+                O consumo de água do apartamento já está contemplado diretamente no valor do condomínio de R$ 267,00, evitando cobrança separada no orçamento mensal.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Gás do apt -->
+          <div class="condo-acc-card rounded-2xl bg-charcoal/95 border border-white/10 hover:border-champagne/40 transition-all shadow-xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleCondoAcc(this)"
+              aria-expanded="false"
+              class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.4 2.8 4.75 5.45 4.75 8.75a4.75 4.75 0 11-9.5 0c0-1.55.65-3.05 1.65-4.45.25 1.15.95 1.85 1.85 2.15C10.45 7.45 11.1 5.1 12 3z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">Gás do apt</h4>
+                  <p class="text-white/65 text-xs sm:text-sm truncate sm:whitespace-normal">Fornecimento de gás incluso para uso diário na cozinha.</p>
+                </div>
+              </div>
+              <span class="condo-acc-arrow shrink-0 text-white/60 text-xs transition-transform duration-300">▼</span>
+            </button>
+            <div class="condo-acc-body hidden px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-white/75 border-t border-white/5">
+              <p class="pt-3.5 leading-relaxed">
+                Praticidade e economia no dia a dia: o gás do apartamento também integra a taxa condominial mensal, dispensando compra e troca avulsa de botijão.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Limpeza -->
+          <div class="condo-acc-card rounded-2xl bg-charcoal/95 border border-white/10 hover:border-champagne/40 transition-all shadow-xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleCondoAcc(this)"
+              aria-expanded="false"
+              class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 3.5l.85 2.15L12.5 6.5l-2.15.85L9.5 9.5l-.85-2.15L6.5 6.5l2.15-.85L9.5 3.5zm7 6l.65 1.6 1.6.65-1.6.65-.65 1.6-.65-1.6-1.6-.65 1.6-.65.65-1.6zM7 14l1.1 2.65L10.75 17.75 8.1 18.85 7 21.5l-1.1-2.65-2.65-1.1 2.65-1.1L7 14z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">Limpeza</h4>
+                  <p class="text-white/65 text-xs sm:text-sm truncate sm:whitespace-normal">Higienização periódica de corredores, escadas e áreas comuns.</p>
+                </div>
+              </div>
+              <span class="condo-acc-arrow shrink-0 text-white/60 text-xs transition-transform duration-300">▼</span>
+            </button>
+            <div class="condo-acc-body hidden px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-white/75 border-t border-white/5">
+              <p class="pt-3.5 leading-relaxed">
+                Zelo contínuo pelos halls, escadarias, acessos e áreas compartilhadas do condomínio, mantendo o ambiente sempre limpo e bem apresentado.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Manutenção Geral -->
+          <div class="condo-acc-card rounded-2xl bg-charcoal/95 border border-white/10 hover:border-champagne/40 transition-all shadow-xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleCondoAcc(this)"
+              aria-expanded="false"
+              class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-champagne/15 border border-champagne/35 text-champagne flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4.5 4.5 0 00-6.25 6.25l-4.7 4.7a1.5 1.5 0 002.12 2.12l4.7-4.7a4.5 4.5 0 006.25-6.25l-2.3 2.3-2.12-2.12 2.3-2.3z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">Manutenção Geral</h4>
+                  <p class="text-white/65 text-xs sm:text-sm truncate sm:whitespace-normal">Conservação da estrutura, portão automatizado e instalações.</p>
+                </div>
+              </div>
+              <span class="condo-acc-arrow shrink-0 text-white/60 text-xs transition-transform duration-300">▼</span>
+            </button>
+            <div class="condo-acc-body hidden px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-white/75 border-t border-white/5">
+              <p class="pt-3.5 leading-relaxed">
+                Cobre reparos preventivos e corretivos das áreas comuns, portão eletrônico, interfone e conservação geral do edifício.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: Luz da área externa -->
+          <div class="condo-acc-card md:col-span-2 rounded-2xl bg-charcoal/95 border border-white/10 hover:border-champagne/40 transition-all shadow-xl overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleCondoAcc(this)"
+              aria-expanded="false"
+              class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-yellow-400/15 border border-yellow-300/30 text-yellow-300 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6m-5 3h4M8.5 14.5c-1.35-1.15-2.25-2.8-2.25-4.75a5.75 5.75 0 1111.5 0c0 1.95-.9 3.6-2.25 4.75-.55.45-.9 1.15-.95 1.85h-5.1c-.05-.7-.4-1.4-.95-1.85z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">Luz da área externa</h4>
+                  <p class="text-white/65 text-xs sm:text-sm truncate sm:whitespace-normal">Iluminação noturna das áreas externas, acessos, garagem e corredores.</p>
+                </div>
+              </div>
+              <span class="condo-acc-arrow shrink-0 text-white/60 text-xs transition-transform duration-300">▼</span>
+            </button>
+            <div class="condo-acc-body hidden px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-white/75 border-t border-white/5">
+              <p class="pt-3.5 leading-relaxed">
+                Energia elétrica de toda a iluminação externa, pátio, estacionamento, corredores e áreas comuns do condomínio já incluída na mensalidade.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA CLARA DE NÚMEROS DO CONDOMÍNIO (ANTES DO TOUR COMPLETO) -->
+  <section id="condo-numeros" class="py-14 md:py-16 px-6 md:px-12 bg-sand/70 border-b border-black/5">
+    <div class="max-w-7xl mx-auto">
+      <div id="condo-counter-strip" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <!-- Contador 1: 56 apartamentos (círculo vermelho vibrante) -->
+        <div class="rounded-2xl bg-white border border-black/10 hover:border-red-500/50 transition-all p-7 sm:p-8 text-center shadow-sm hover:shadow-md flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-full bg-[#B93829] text-white flex items-center justify-center mb-4 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 20V6a2 2 0 012-2h8a2 2 0 012 2v14M16 10h2a2 2 0 012 2v8M2 20h20M8 8h2M12 8h2M8 12h2M12 12h2M8 16h2M12 16h2" />
+            </svg>
+          </div>
+          <div class="font-sans text-3xl sm:text-4xl font-bold text-obsidian tracking-tight mb-1.5">
+            <span class="condo-count-up" data-start="0" data-target="56" data-duration="2600">0</span>
+          </div>
+          <p class="text-muted text-xs sm:text-sm font-medium">apartamentos</p>
+        </div>
+
+        <!-- Contador 2: 2 blocos (círculo verde vibrante) -->
+        <div class="rounded-2xl bg-white border border-black/10 hover:border-emerald-500/50 transition-all p-7 sm:p-8 text-center shadow-sm hover:shadow-md flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-full bg-[#25A65A] text-white flex items-center justify-center mb-4 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h7V8H3v12zm11 0h7V4h-7v16zM6 12h1m-1 4h1m10-8h1m-1 4h1m-1 4h1" />
+            </svg>
+          </div>
+          <div class="font-sans text-3xl sm:text-4xl font-bold text-obsidian tracking-tight mb-1.5">
+            <span class="condo-count-up" data-start="0" data-target="2" data-duration="2200">0</span>
+          </div>
+          <p class="text-muted text-xs sm:text-sm font-medium">blocos</p>
+        </div>
+
+        <!-- Contador 3: Ano de Construção (círculo azul-ardósia com calendário dourado) -->
+        <div class="rounded-2xl bg-white border border-black/10 hover:border-sky-700/50 transition-all p-7 sm:p-8 text-center shadow-sm hover:shadow-md flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-full bg-[#3D5A80] text-[#F5B700] flex items-center justify-center mb-4 shadow-md">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 3v2m8-2v2M4 8h16M6 5h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2zm6 6v4l2.5 1.5" />
+            </svg>
+          </div>
+          <div class="font-sans text-3xl sm:text-4xl font-bold text-obsidian tracking-tight mb-1.5">
+            <span class="condo-count-up" data-start="1990" data-target="2012" data-duration="2800">1990</span>
+          </div>
+          <p class="text-muted text-xs sm:text-sm font-medium">Ano de Construção</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR PELOS AMBIENTES INTERNOS + GARAGEM -->
+  <section id="ambientes" class="py-20 md:py-28 px-6 md:px-12 bg-alabaster">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="text-champagneDark text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Tour Completo</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-obsidian mb-4">
+          Conheça Cada Ambiente
+        </h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed">
+          Planta inteligente com excelente aproveitamento de espaço. Filtre por ambiente ou clique em qualquer foto para abrir em tela cheia.
+        </p>
+      </div>
+
+      <!-- Filtros Interativos -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-white transition-all shadow-md">
+          Todos os Espaços (6)
+        </button>
+        <button data-filter="sala" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Sala
+        </button>
+        <button data-filter="quarto" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Quarto
+        </button>
+        <button data-filter="escritorio" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Escritório
+        </button>
+        <button data-filter="cozinha" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Cozinha/Lavanderia
+        </button>
+        <button data-filter="banheiro" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Banheiro
+        </button>
+        <button data-filter="garagem" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Garagem
+        </button>
+      </div>
+
+      <!-- Grade de Ambientes (cada card abre uma galeria exclusiva do próprio ambiente) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rooms-grid">
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="sala">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-sala"
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+              alt="Sala de estar ampla e iluminada"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('sala', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('sala', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="sala">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Sala
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-sala')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Sala</h3>
+              <button type="button" onclick="openRoomLightbox('sala', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Ambiente acolhedor, bem ventilado e com ótima iluminação natural, ideal para receber amigos e relaxar com conforto.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="quarto">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-quarto"
+              src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85"
+              alt="Quarto aconchegante e silencioso"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('quarto', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('quarto', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="quarto">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Quarto
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-quarto')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Quarto</h3>
+              <button type="button" onclick="openRoomLightbox('quarto', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Espaço reservado, silencioso e arejado para noites de descanso tranquilas, com excelente aproveitamento para guarda-roupa e cama.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="escritorio">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-escritorio"
+              src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=85"
+              alt="Escritório dedicado para home office"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('escritorio', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('escritorio', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="escritorio">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Escritório
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-escritorio')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Escritório</h3>
+              <button type="button" onclick="openRoomLightbox('escritorio', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Ambiente exclusivo para trabalho remoto ou estudos, garantindo foco, privacidade e organização longe da área social.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="cozinha">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-cozinha"
+              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85"
+              alt="Cozinha e lavanderia integradas"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('cozinha', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('cozinha', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="cozinha">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Cozinha
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-cozinha')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Cozinha/Lavanderia</h3>
+              <button type="button" onclick="openRoomLightbox('cozinha', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Layout funcional que integra cozinha e área de serviço no mesmo eixo, otimizando circulação, iluminação e praticidade diária.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="banheiro">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-banheiro"
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85"
+              alt="Banheiro moderno e bem acabado"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('banheiro', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('banheiro', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="banheiro">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Banheiro
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-banheiro')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Banheiro</h3>
+              <button type="button" onclick="openRoomLightbox('banheiro', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Acabamento limpo, ótimo padrão de revestimento, boa ventilação e box funcional pronto para uso imediato.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="garagem">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-garagem"
+              src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85"
+              alt="Vaga de garagem no condomínio"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('garagem', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('garagem', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="garagem">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Garagem
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-garagem')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Garagem</h3>
+              <button type="button" onclick="openRoomLightbox('garagem', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Vaga dentro do perímetro murado do condomínio, oferecendo facilidade de manobra e proteção para o seu veículo.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBIDA ENTRE COPAS / TRILHA VERTICAL DA VISTA PARA O VERDE -->
+  <section id="vantagens-ultimo-andar" class="py-20 md:py-28 px-6 md:px-12 bg-alabaster border-t border-black/5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-champagneDark text-xs uppercase tracking-[0.25em] font-semibold block mb-3">4º Andar • Frente Arborizada</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-obsidian mb-4">
+          Vantagens de Morar no Último Andar
+        </h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed">
+          Subida entre copas com vista aberta para o verde: role a página e acompanhe o marcador descendo pela trilha até o topo do edifício.
+        </p>
+      </div>
+
+      <div id="canopy-trail-wrapper" class="relative py-4">
+        <!-- Trilho vertical: à esquerda no mobile, centralizado no desktop -->
+        <div class="pointer-events-none absolute top-3 bottom-3 left-6 md:left-1/2 md:-translate-x-1/2 w-1.5 rounded-full bg-[#DCE6D2]">
+          <div id="canopy-trail-fill" class="w-full h-0 rounded-full bg-gradient-to-b from-[#6FA832] via-[#8CC63F] to-[#4E7D22] transition-none"></div>
+        </div>
+
+        <!-- Marcador circular que desce acompanhando a rolagem -->
+        <div
+          id="canopy-scroll-marker"
+          aria-hidden="true"
+          class="pointer-events-none absolute left-6 md:left-1/2 top-3 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-[#243B12] text-[#A8E05F] border-4 border-alabaster shadow-xl flex items-center justify-center transition-none"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 5c-6.5 0-12 4.5-12 11 0 1.2.2 2.3.5 3.3 5.8-.3 11.5-4.6 11.5-14.3zM7 16c2.5-2.5 5.5-4.5 9-6" />
+          </svg>
+        </div>
+
+        <div id="canopy-trail-list" class="space-y-8 md:space-y-10"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DO MAPA COMPLETO / LOCALIZAÇÃO -->
+  <section id="localizacao" class="py-20 md:py-28 px-6 md:px-12 bg-alabaster text-obsidian border-t border-black/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="text-champagneDark text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Localização & Acesso</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-obsidian mb-4">
+          Localização Completa no Mapa
+        </h2>
+
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- COLUNA DO MAPA INTERATIVO AMPLIADO -->
+        <div class="lg:col-span-8">
+          <div class="rounded-3xl overflow-hidden border border-black/10 shadow-2xl bg-charcoal h-full min-h-[420px] sm:min-h-[500px] flex flex-col">
+            <div class="relative flex-1 w-full">
+              <iframe
+                id="mapa-completo-frame"
+                title="Mapa completo da R. Edvaldo Duarte de Carvalho, 1 - Colônia Santo Antônio, Barra Mansa - RJ, 27351-475"
+                src="https://maps.google.com/maps?q=-22.5340807,-44.2125795+(R.+Edvaldo+Duarte+de+Carvalho,+1+-+Colonia+Santo+Antonio,+Barra+Mansa+-+RJ,+27351-475)&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                class="w-full h-full min-h-[400px] sm:min-h-[480px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="bg-[#141413] text-white px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 text-xs">
+              <div class="flex items-center gap-2.5 text-center sm:text-left">
+                <span class="w-2.5 h-2.5 rounded-full bg-champagne shrink-0"></span>
+                <span class="text-white/85">R. Edvaldo Duarte de Carvalho, 1 • Colônia Santo Antônio, Barra Mansa - RJ</span>
+              </div>
+              <a
+                href="https://www.google.com/maps/place/R.+Edvaldo+Duarte+de+Carvalho,+1+-+Colonia+Santo+Antonio,+Barra+Mansa+-+RJ,+27351-475/@-22.5343095,-44.2159436,17z/data=!4m6!3m5!1s0x9e9b7e343f1803:0x9faad02a0676afb5!8m2!3d-22.5340807!4d-44.2125795!16s%2Fg%2F11j8swb3th?entry=ttu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-champagne hover:text-white font-semibold underline underline-offset-4 transition-colors shrink-0">
+                Abrir no Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUNA DE INFORMAÇÕES DO ENDEREÇO E ROTAS -->
+        <div class="lg:col-span-4 flex flex-col justify-between bg-sand rounded-3xl p-7 sm:p-8 border border-black/5 shadow-sm">
+          <div class="space-y-6">
+            <div class="border-t border-black/10 pt-5 space-y-3.5 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-champagne/20 text-champagneDark flex items-center justify-center shrink-0 mt-0.5 font-semibold text-xs">01</span>
+                <p class="text-obsidian/85 leading-relaxed">Acesso por rua asfaltada no bairro Colônia Santo Antônio, com boa circulação e proximidade a serviços do dia a dia.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-champagne/20 text-champagneDark flex items-center justify-center shrink-0 mt-0.5 font-semibold text-xs">02</span>
+                <p class="text-obsidian/85 leading-relaxed">Fácil deslocamento para outras regiões de Barra Mansa e cidades vizinhas do Sul Fluminense.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-champagne/20 text-champagneDark flex items-center justify-center shrink-0 mt-0.5 font-semibold text-xs">03</span>
+                <p class="text-obsidian/85 leading-relaxed">Na redondeza há padarias, mercados, farmácias, academia e demais conveniências para facilitar a rotina.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-7 mt-7 border-t border-black/10 space-y-3">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.5340807,-44.2125795"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full bg-obsidian hover:bg-charcoal text-white font-semibold py-3.5 px-5 rounded-xl transition-all flex items-center justify-center gap-2 text-sm shadow-md">
+              Traçar Rota até o Local
+              <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copiarEndereco(this)"
+              class="w-full bg-alabaster hover:bg-white text-obsidian border border-black/15 font-medium py-3 px-5 rounded-xl transition-all text-xs sm:text-sm">
+              Copiar Endereço Completo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO GALERIA: O QUE SE VÊ DA JANELA -->
+  <section id="vista-janela" class="py-20 md:py-28 px-6 md:px-12 bg-sand text-obsidian border-t border-black/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="text-champagneDark text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Vida & Natureza ao Redor</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-obsidian mb-4">
+          O Que Você Pode Ver da Janela
+        </h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed">
+          Cercado por áreas verdes e ruas tranquilas no bairro Colônia Santo Antônio, o entorno do condomínio oferece um cenário vivo e acolhedor no dia a dia. Quem mora aqui pode observar com frequência diferentes aves da região, como mostra a galeria abaixo, trazendo mais serenidade, movimento natural e contato com a fauna local logo ao olhar pela janela.
+        </p>
+      </div>
+
+      <!-- Grade estilo modelo: 1 foto grande à esquerda + 2x2 à direita (sem nomes na grade; nomes aparecem no modal com setas) -->
+      <div id="janela-gallery" class="grid grid-cols-1 lg:grid-cols-12 gap-3 rounded-2xl overflow-hidden border border-black/10 shadow-2xl bg-obsidian reveal">
+        <!-- Foto principal à esquerda -->
+        <div class="lg:col-span-7 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[500px] overflow-hidden group bg-charcoal">
+          <img
+            id="img-fauna-0"
+            src="img/fauna/tucano-toco.jpg"
+            alt="Foto 1 da galeria de aves da região"
+            class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 group-hover:scale-105"
+            onclick="openWindowLightbox(0)"
+          />
+          <button
+            type="button"
+            onclick="openWindowLightbox(0)"
+            class="absolute bottom-4 left-4 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>16 Fotos</span>
+          </button>
+        </div>
+
+        <!-- Coluna direita com grade 2x2 -->
+        <div class="lg:col-span-5 grid grid-cols-2 grid-rows-2 gap-3 min-h-[340px] sm:min-h-[400px] lg:min-h-[500px]">
+          <div class="relative overflow-hidden group bg-charcoal">
+            <img
+              id="img-fauna-1"
+              src="img/fauna/anu-branco.jpg"
+              alt="Foto 2 da galeria de aves da região"
+              class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 group-hover:scale-105"
+              onclick="openWindowLightbox(1)"
+            />
+          </div>
+
+          <div class="relative overflow-hidden group bg-charcoal">
+            <img
+              id="img-fauna-2"
+              src="img/fauna/gralha-do-campo.jpg"
+              alt="Foto 3 da galeria de aves da região"
+              class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 group-hover:scale-105"
+              onclick="openWindowLightbox(2)"
+            />
+          </div>
+
+          <div class="relative overflow-hidden group bg-charcoal">
+            <img
+              id="img-fauna-3"
+              src="img/fauna/canarinho-da-terra.jpg"
+              alt="Foto 4 da galeria de aves da região"
+              class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 group-hover:scale-105"
+              onclick="openWindowLightbox(3)"
+            />
+          </div>
+
+          <div class="relative overflow-hidden group bg-charcoal">
+            <img
+              id="img-fauna-4"
+              src="img/fauna/maritaca-maracana.jpg"
+              alt="Foto 5 da galeria de aves da região"
+              class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 group-hover:scale-105"
+              onclick="openWindowLightbox(4)"
+            />
+            <button
+              type="button"
+              onclick="openWindowLightbox(4)"
+              class="absolute bottom-3 right-3 z-10 bg-black/75 hover:bg-obsidian text-white text-xs font-semibold px-3.5 py-2 rounded-xl backdrop-blur-md border border-white/15 flex items-center gap-1.5 transition-all shadow-lg">
+              <span>Ver todas (16)</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Demais fotos da galeria (índices 5 a 15) acessíveis pelas setas no modal -->
+        <div class="hidden" aria-hidden="true">
+          <img id="img-fauna-5" src="img/fauna/curicaca.jpg" alt="" />
+          <img id="img-fauna-6" src="img/fauna/garca-branca.jpg" alt="" />
+          <img id="img-fauna-7" src="img/fauna/gaviao-carijo.jpg" alt="" />
+          <img id="img-fauna-8" src="img/fauna/bem-te-vi.jpg" alt="" />
+          <img id="img-fauna-9" src="img/fauna/maria-preta-de-topete.jpg" alt="" />
+          <img id="img-fauna-10" src="img/fauna/maritaca-comum.jpg" alt="" />
+          <img id="img-fauna-11" src="img/fauna/carao.jpg" alt="" />
+          <img id="img-fauna-12" src="img/fauna/pardal.jpg" alt="" />
+          <img id="img-fauna-13" src="img/fauna/pica-pau.jpg" alt="" />
+          <img id="img-fauna-14" src="img/fauna/quero-quero.jpg" alt="" />
+          <img id="img-fauna-15" src="img/fauna/anu-preto.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE CONTATO / AGENDAMENTO -->
+  <section id="contato" class="py-20 md:py-28 px-6 md:px-12 bg-obsidian text-white">
+    <div class="max-w-5xl mx-auto bg-charcoal rounded-3xl p-8 sm:p-12 md:p-16 border border-white/10 shadow-2xl reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-champagne text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Agende Sua Visita</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 leading-tight">
+            Gostou do apartamento? Vamos conversar.
+          </h2>
+          <p class="text-white/75 text-sm sm:text-base leading-relaxed mb-8">
+            Preencha seu nome ou clique direto no botão abaixo para falar pelo WhatsApp e receber mais detalhes, localização exata e horários disponíveis para visita.
+          </p>
+
+          <div class="space-y-4 text-sm text-white/80">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-champagne/15 text-champagne flex items-center justify-center">✓</span>
+              <span>Visita presencial flexível (semana ou fim de semana)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-champagne/15 text-champagne flex items-center justify-center">✓</span>
+              <span>Envio rápido de informações do condomínio e IPTU</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-champagne/15 text-champagne flex items-center justify-center">✓</span>
+              <span>Atendimento direto e sem burocracia</span>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="enviarWhatsApp(event)" class="bg-obsidian/70 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-5">
+          <div>
+            <label for="nome" class="block text-xs uppercase tracking-wider text-white/70 mb-2">Seu Nome</label>
+            <input
+              type="text"
+              id="nome"
+              required
+              placeholder="Ex: João Silva"
+              class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-champagne transition"
+            />
+          </div>
+
+          <div>
+            <label for="interesse" class="block text-xs uppercase tracking-wider text-white/70 mb-2">Como prefere prosseguir?</label>
+            <select
+              id="interesse"
+              class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/15 text-white focus:outline-none focus:border-champagne transition"
+            >
+              <option value="Agendar uma visita presencial">Agendar uma visita presencial</option>
+              <option value="Saber valor e condições de pagamento">Saber valor e condições de pagamento</option>
+              <option value="Receber mais fotos e localização">Receber mais fotos e localização</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-champagne hover:bg-champagneDark text-obsidian font-bold py-4 rounded-xl transition-all shadow-lg shadow-champagne/20 flex items-center justify-center gap-2 text-sm sm:text-base"
+          >
+            Chamar no WhatsApp Agora
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-obsidian text-white/50 py-10 px-6 md:px-12 border-t border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Apartamento Exclusivo à Venda. Todos os direitos reservados.</p>
+      <button
+        id="toggle-edit-btn"
+        onclick="toggleEditMode()"
+        class="px-4 py-2 rounded-full border border-white/20 text-white/80 hover:border-champagne hover:text-champagne transition-colors"
+      >
+        🛠️ Testar Minhas Fotos Reais
+      </button>
+    </div>
+  </footer>
+
+  <!-- BOTÃO REDONDO PARA SUBIR AO TOPO -->
+  <button
+    id="back-to-top-btn"
+    type="button"
+    aria-label="Subir ao topo da página"
+    onclick="scrollToTopPage()"
+    class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-champagne hover:bg-champagneDark text-obsidian border border-obsidian/15 shadow-2xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- LIGHTBOX FULLSCREEN COM GALERIAS SEPARADAS -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4 sm:p-8 backdrop-blur-md">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-champagne text-3xl leading-none p-2 z-10" aria-label="Fechar">✕</button>
+
+    <button id="lb-prev-btn" onclick="changeSlide(-1)" class="absolute left-3 sm:left-8 text-white/80 hover:text-champagne p-3 rounded-full bg-white/10 hover:bg-white/20 transition z-10" aria-label="Anterior">
+      ‹
+    </button>
+
+    <div class="max-w-6xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[82vh] max-w-full w-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-white/90 font-serif text-lg sm:text-xl mt-4 text-center"></p>
+    </div>
+
+    <button id="lb-next-btn" onclick="changeSlide(1)" class="absolute right-3 sm:right-8 text-white/80 hover:text-champagne p-3 rounded-full bg-white/10 hover:bg-white/20 transition z-10" aria-label="Próxima">
+      ›
+    </button>
+  </div>
+
+  <!-- SCRIPTS INTERATIVOS -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+    function setMobileMenuState(open) {
+      if (!mobileDrawer || !mobileMenuBtn) return;
+      mobileDrawer.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+
+      const l1 = document.getElementById('hamburger-line-1');
+      const l2 = document.getElementById('hamburger-line-2');
+      const l3 = document.getElementById('hamburger-line-3');
+      if (l1 && l2 && l3) {
+        if (open) {
+          l1.classList.add('rotate-45', 'translate-y-[8px]');
+          l2.classList.add('opacity-0');
+          l3.classList.add('-rotate-45', '-translate-y-[8px]');
+        } else {
+          l1.classList.remove('rotate-45', 'translate-y-[8px]');
+          l2.classList.remove('opacity-0');
+          l3.classList.remove('-rotate-45', '-translate-y-[8px]');
+        }
+      }
+    }
+
+    function toggleMobileMenu() {
+      const isOpen = mobileDrawer && !mobileDrawer.classList.contains('hidden');
+      setMobileMenuState(!isOpen);
+    }
+
+    function closeMobileMenu() {
+      setMobileMenuState(false);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (mobileDrawer && !mobileDrawer.classList.contains('hidden') && !navbar.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1280) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('glass-nav', 'py-3');
+        navbar.classList.remove('py-4');
+      } else {
+        navbar.classList.remove('glass-nav', 'py-3');
+        navbar.classList.add('py-4');
+      }
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const roomCards = document.querySelectorAll('.room-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-obsidian', 'text-white', 'shadow-md');
+          b.classList.add('bg-sand', 'text-obsidian');
+        });
+        btn.classList.remove('bg-sand', 'text-obsidian');
+        btn.classList.add('bg-obsidian', 'text-white', 'shadow-md');
+
+        const filter = btn.getAttribute('data-filter');
+        roomCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+            setTimeout(() => card.classList.add('active'), 20);
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Grupos separados de Lightbox:
+    // 1) As 3 fotos externas (Fachada, Vista Aérea e Vista da Rua/Entorno)
+    const buildingGallery = [
+      { id: 'img-edificio', title: 'Fachada & Perímetro Murado — Vista da Rua (1/3)' },
+      { id: 'img-aerea', title: 'Vista Aérea & Implantação do Condomínio (2/3)' },
+      { id: 'img-entorno', title: 'Acesso pela Rua & Entorno Arborizado (3/3)' }
+    ];
+
+    // 2) Galeria exclusiva por ambiente: basta adicionar ou trocar URLs/arquivos
+    // dentro do array de cada cômodo (ex: sala, quarto, escritorio, cozinha, banheiro, garagem).
+    // Ao clicar em qualquer card, o modal mostra APENAS as fotos daquele ambiente.
+    const roomGalleriesByKey = {
+      sala: {
+        label: '01 • Sala',
+        coverImgId: 'img-sala',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85', title: '01 • Sala — Vista Principal' }
+          // Exemplo para quando enviar mais fotos da Sala:
+          // { src: 'img/ambientes/sala-2.jpg', title: '01 • Sala — Ângulo 2' },
+          // { src: 'img/ambientes/sala-3.jpg', title: '01 • Sala — Iluminação & Janela' }
+        ]
+      },
+      quarto: {
+        label: '02 • Quarto',
+        coverImgId: 'img-quarto',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85', title: '02 • Quarto — Vista Principal' }
+        ]
+      },
+      escritorio: {
+        label: '03 • Escritório / Home Office',
+        coverImgId: 'img-escritorio',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=85', title: '03 • Escritório — Vista Principal' }
+        ]
+      },
+      cozinha: {
+        label: '04 • Cozinha/Lavanderia Integradas',
+        coverImgId: 'img-cozinha',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85', title: '04 • Cozinha/Lavanderia — Vista Principal' }
+        ]
+      },
+      banheiro: {
+        label: '05 • Banheiro',
+        coverImgId: 'img-banheiro',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85', title: '05 • Banheiro — Vista Principal' }
+        ]
+      },
+      garagem: {
+        label: '06 • Vaga de Garagem',
+        coverImgId: 'img-garagem',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85', title: '06 • Vaga de Garagem — Vista Principal' }
+        ]
+      }
+    };
+
+    // 3) Galeria da vista da janela (aves observadas no entorno)
+    const windowGallery = [
+      { id: 'img-fauna-0', title: 'Tucano-toco' },
+      { id: 'img-fauna-1', title: 'Anu-branco' },
+      { id: 'img-fauna-2', title: 'Gralha-do-campo' },
+      { id: 'img-fauna-3', title: 'Canarinho-da-terra' },
+      { id: 'img-fauna-4', title: 'Maritaca Maracanã' },
+      { id: 'img-fauna-5', title: 'Curicaca' },
+      { id: 'img-fauna-6', title: 'Garça-branca' },
+      { id: 'img-fauna-7', title: 'Gavião-carijó' },
+      { id: 'img-fauna-8', title: 'Bem-te-vi' },
+      { id: 'img-fauna-9', title: 'Maria-preta-de-topete' },
+      { id: 'img-fauna-10', title: 'Maritaca comum' },
+      { id: 'img-fauna-11', title: 'Carão' },
+      { id: 'img-fauna-12', title: 'Pardal' },
+      { id: 'img-fauna-13', title: 'Pica-pau' },
+      { id: 'img-fauna-14', title: 'Quero-quero' },
+      { id: 'img-fauna-15', title: 'Anu-preto' }
+    ];
+
+    function openWindowLightbox(index) {
+      openLightboxGallery(windowGallery, index, 'window');
+    }
+
+    let activeGallery = buildingGallery;
+    let activeGalleryType = 'building';
+    let currentSlide = 0;
+
+    function resolveGalleryItemSrc(item) {
+      if (item.id) {
+        const imgEl = document.getElementById(item.id);
+        return imgEl ? imgEl.src : '';
+      }
+      return item.src || '';
+    }
+
+    function renderSlide() {
+      const item = activeGallery[currentSlide];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = resolveGalleryItemSrc(item);
+      let prefix = '';
+      if (activeGalleryType === 'window' || activeGalleryType === 'room') {
+        prefix = `${currentSlide + 1} / ${activeGallery.length} — `;
+      }
+      document.getElementById('lightbox-caption').textContent = `${prefix}${item.title}`;
+    }
+
+    function openLightboxGallery(gallery, index, galleryType = 'generic') {
+      if (!Array.isArray(gallery) || gallery.length === 0) return;
+      activeGallery = gallery;
+      activeGalleryType = galleryType;
+      currentSlide = ((index % gallery.length) + gallery.length) % gallery.length;
+      renderSlide();
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openBuildingLightbox(index) {
+      openLightboxGallery(buildingGallery, index, 'building');
+    }
+
+    function syncRoomPhotoCounts() {
+      Object.keys(roomGalleriesByKey).forEach((roomKey) => {
+        const roomConfig = roomGalleriesByKey[roomKey];
+        const count = Array.isArray(roomConfig.photos) ? roomConfig.photos.length : 0;
+        const labelText = count === 1 ? '1 foto' : `${count} fotos`;
+        document.querySelectorAll(`[data-room-badge="${roomKey}"] .room-photo-count`).forEach((el) => {
+          el.textContent = labelText;
+        });
+      });
+    }
+
+    function openRoomLightbox(roomKey, index = 0) {
+      const roomConfig = roomGalleriesByKey[roomKey];
+      if (!roomConfig || !Array.isArray(roomConfig.photos) || roomConfig.photos.length === 0) return;
+
+      const coverEl = roomConfig.coverImgId ? document.getElementById(roomConfig.coverImgId) : null;
+      const isolatedRoomPhotos = roomConfig.photos.map((photo, idx) => {
+        if (idx === 0 && coverEl && coverEl.src) {
+          return { src: coverEl.src, title: photo.title || `${roomConfig.label} — Foto ${idx + 1}` };
+        }
+        return { src: photo.src, title: photo.title || `${roomConfig.label} — Foto ${idx + 1}` };
+      });
+
+      openLightboxGallery(isolatedRoomPhotos, index, 'room');
+    }
+
+    syncRoomPhotoCounts();
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(step) {
+      currentSlide = (currentSlide + step + activeGallery.length) % activeGallery.length;
+      renderSlide();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+      }
+    });
+
+    function toggleEditMode() {
+      document.body.classList.toggle('edit-mode');
+      const btn = document.getElementById('toggle-edit-btn');
+      if (document.body.classList.contains('edit-mode')) {
+        btn.textContent = '✅ Concluir Teste de Fotos';
+        btn.classList.add('bg-champagne', 'text-obsidian', 'font-semibold');
+      } else {
+        btn.textContent = '🛠️ Testar Minhas Fotos Reais';
+        btn.classList.remove('bg-champagne', 'text-obsidian', 'font-semibold');
+      }
+    }
+
+    function previewLocalImage(event, targetId, secondaryTargetId = null) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(targetId).src = e.target.result;
+        if (secondaryTargetId) {
+          document.getElementById(secondaryTargetId).src = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function enviarWhatsApp(e) {
+      e.preventDefault();
+      const seuWhatsApp = "5524999999999"; // <-- COLOQUE SEU NÚMERO AQUI (Ex: 5524988887777)
+      const nome = document.getElementById('nome').value.trim();
+      const interesse = document.getElementById('interesse').value;
+      const texto = `Olá! Meu nome é ${nome}. Vi o site do apartamento à venda e gostaria de: ${interesse}.`;
+      const url = `https://wa.me/${seuWhatsApp}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+
+  <script>
+    const condoSlides = [
+      {
+        thumbImgId: 'img-edificio',
+        title: 'Fachada & Perímetro Murado — Vista da Rua (1/3)',
+        alt: 'Fachada completa do condomínio vista da rua'
+      },
+      {
+        thumbImgId: 'img-aerea',
+        title: 'Vista Aérea & Implantação do Condomínio (2/3)',
+        alt: 'Vista aérea completa do condomínio e entorno'
+      },
+      {
+        thumbImgId: 'img-entorno',
+        title: 'Acesso pela Rua & Entorno Arborizado (3/3)',
+        alt: 'Vista da rua de acesso e entorno arborizado do condomínio'
+      }
+    ];
+
+    let currentCondoSlide = 0;
+
+    function syncCondoSlideshow() {
+      const slide = condoSlides[currentCondoSlide];
+      const sourceImg = document.getElementById(slide.thumbImgId);
+      const mainImg = document.getElementById('condo-slide-main');
+      const counter = document.getElementById('condo-slide-counter');
+
+      if (mainImg && sourceImg) {
+        mainImg.src = sourceImg.src;
+        mainImg.alt = slide.alt;
+      }
+      if (counter) {
+        counter.textContent = `${currentCondoSlide + 1} / ${condoSlides.length}`;
+      }
+
+      document.querySelectorAll('[data-condo-thumb]').forEach((btn, idx) => {
+        if (idx === currentCondoSlide) {
+          btn.classList.remove('border-white/15', 'opacity-60');
+          btn.classList.add('border-champagne', 'ring-2', 'ring-champagne/30', 'opacity-100');
+        } else {
+          btn.classList.remove('border-champagne', 'ring-2', 'ring-champagne/30', 'opacity-100');
+          btn.classList.add('border-white/15', 'opacity-60');
+        }
+      });
+    }
+
+    function setCondoSlide(index) {
+      currentCondoSlide = (index + condoSlides.length) % condoSlides.length;
+      syncCondoSlideshow();
+    }
+
+    function changeCondoSlide(step) {
+      setCondoSlide(currentCondoSlide + step);
+    }
+
+    function replaceCurrentCondoPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const activeId = condoSlides[currentCondoSlide].thumbImgId;
+        const targetEl = document.getElementById(activeId);
+        if (targetEl) targetEl.src = e.target.result;
+        if (currentCondoSlide === 0) {
+          const heroEl = document.getElementById('img-hero');
+          if (heroEl) heroEl.src = e.target.result;
+        }
+        syncCondoSlideshow();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Keep building lightbox in sync with current slide index
+    const _origOpenBuildingLightbox = window.openBuildingLightbox;
+    window.openBuildingLightbox = function(index) {
+      const idx = typeof index === 'number' ? index : currentCondoSlide;
+      currentCondoSlide = idx;
+      syncCondoSlideshow();
+      _origOpenBuildingLightbox(idx);
+    };
+
+    syncCondoSlideshow();
+
+    function toggleCondoAcc(btn) {
+      const card = btn.closest('.condo-acc-card');
+      const body = card ? card.querySelector('.condo-acc-body') : null;
+      const arrow = btn.querySelector('.condo-acc-arrow');
+      if (!body) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+      if (arrow) {
+        arrow.classList.toggle('rotate-180', isHidden);
+      }
+      if (card) {
+        card.classList.toggle('border-champagne/60', isHidden);
+      }
+    }
+
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+
+    function scrollToTopPage() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateBackToTopVisibility() {
+      if (!backToTopBtn) return;
+      const shouldShow = window.scrollY > 320;
+      backToTopBtn.classList.toggle('opacity-0', !shouldShow);
+      backToTopBtn.classList.toggle('pointer-events-none', !shouldShow);
+      backToTopBtn.classList.toggle('translate-y-3', !shouldShow);
+      backToTopBtn.classList.toggle('opacity-100', shouldShow);
+      backToTopBtn.classList.toggle('pointer-events-auto', shouldShow);
+      backToTopBtn.classList.toggle('translate-y-0', shouldShow);
+    }
+
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    updateBackToTopVisibility();
+
+    let condoCounterRafIds = [];
+
+    function resetCondoCounters() {
+      condoCounterRafIds.forEach((id) => cancelAnimationFrame(id));
+      condoCounterRafIds = [];
+      const strip = document.getElementById('condo-counter-strip');
+      if (!strip) return;
+      strip.dataset.animated = 'false';
+      strip.querySelectorAll('.condo-count-up').forEach((el) => {
+        el.textContent = String(parseInt(el.dataset.start || '0', 10));
+      });
+    }
+
+    function animateCondoCounters() {
+      const strip = document.getElementById('condo-counter-strip');
+      if (!strip || strip.dataset.animated === 'true') return;
+      strip.dataset.animated = 'true';
+
+      const counters = strip.querySelectorAll('.condo-count-up');
+      counters.forEach((el) => {
+        const startVal = parseInt(el.dataset.start || '0', 10);
+        const targetVal = parseInt(el.dataset.target || '0', 10);
+        const duration = parseInt(el.dataset.duration || '2600', 10);
+        const startTime = performance.now();
+
+        function step(now) {
+          if (strip.dataset.animated !== 'true') return;
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 2.4);
+          const current = Math.round(startVal + (targetVal - startVal) * eased);
+          el.textContent = String(current);
+          if (progress < 1) {
+            const rafId = requestAnimationFrame(step);
+            condoCounterRafIds.push(rafId);
+          } else {
+            el.textContent = String(targetVal);
+          }
+        }
+
+        el.textContent = String(startVal);
+        const initialRafId = requestAnimationFrame(step);
+        condoCounterRafIds.push(initialRafId);
+      });
+    }
+
+    const condoCounterStrip = document.getElementById('condo-counter-strip');
+    if (condoCounterStrip) {
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCondoCounters();
+          } else {
+            resetCondoCounters();
+          }
+        });
+      }, { threshold: 0.25 });
+      counterObserver.observe(condoCounterStrip);
+    }
+
+    function copiarEndereco(btn) {
+      const endereco = "R. Edvaldo Duarte de Carvalho, 1 - Colônia Santo Antônio, Barra Mansa - RJ, 27351-475";
+      const textoOriginal = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(endereco).then(() => {
+          btn.textContent = "✓ Endereço Copiado!";
+          setTimeout(() => { btn.textContent = textoOriginal; }, 2200);
+        }).catch(() => {
+          btn.textContent = endereco;
+        });
+      } else {
+        btn.textContent = endereco;
+      }
+    }
+  </script>
+
+
+  <style>
+    .canopy-step-card {
+      opacity: 0.58;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .canopy-step-card.is-reached {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .canopy-step-card.is-current {
+      border-color: rgba(140, 198, 63, 0.75);
+      box-shadow: 0 14px 32px -10px rgba(78, 125, 34, 0.22);
+    }
+    .canopy-node-dot {
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .canopy-step-card.is-reached .canopy-node-dot {
+      background-color: #8CC63F;
+      border-color: #243B12;
+      transform: scale(1.18);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .canopy-step-card,
+      .canopy-node-dot {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <script>
+    const canopyAdvantages = [
+      {
+        title: "Vista para o verde",
+        desc: "Frente aberta para área arborizada e copas da região, trazendo respiro visual e contato com a natureza logo ao olhar.",
+        circleClass: "bg-[#8CC63F] text-[#15230A] shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5c-6.5 0-12 4.5-12 11 0 1.2.2 2.3.5 3.3 5.8-.3 11.5-4.6 11.5-14.3zM7 16c2.5-2.5 5.5-4.5 9-6" /></svg>`
+      },
+      {
+        title: "Brisa e ventilação",
+        desc: "Circulação de ar mais livre e agradável no dia a dia, deixando os ambientes sempre frescos.",
+        circleClass: "bg-[#A9D6EC] text-[#102A3C] shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a2.5 2.5 0 10-2.5-2.5M3 13h14.5a2.5 2.5 0 11-2.5 2.5M6 17h7.5a2 2 0 11-2 2" /></svg>`
+      },
+      {
+        title: "Mais luz natural",
+        desc: "Claridade ao longo do dia sem obstrução superior de lajes ou prédios vizinhos.",
+        circleClass: "bg-[#E9C46A] text-obsidian shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path stroke-linecap="round" d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>`
+      },
+      {
+        title: "Sem vizinho de cima",
+        desc: "Nada de passos, arrastar de móveis ou barulho vindo do teto.",
+        circleClass: "bg-[#3A3734] text-champagne shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M6 10v9h12v-9M9 8h6" /></svg>`
+      },
+      {
+        title: "Mais privacidade",
+        desc: "Ninguém olhando de cima para as janelas, garantindo uma rotina mais reservada.",
+        circleClass: "bg-[#C5A059] text-obsidian shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5l7 3v5.5c0 4.5-2.95 8.1-7 9.5-4.05-1.4-7-5-7-9.5V6.5l7-3z" /></svg>`
+      },
+      {
+        title: "Menos ruído de circulação",
+        desc: "Mais sossego longe do fluxo constante de escadas e áreas de passagem.",
+        circleClass: "bg-[#2C4257] text-white shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.2 5.8a9 9 0 010 12.4M11 6L7 10H4v4h3l4 4V6z" /></svg>`
+      }
+    ];
+
+    function renderCanopyTrail() {
+      const listEl = document.getElementById("canopy-trail-list");
+      if (!listEl) return;
+
+      listEl.innerHTML = canopyAdvantages.map((item, idx) => {
+        const isLeftOnDesktop = idx % 2 === 0;
+        const sideClasses = isLeftOnDesktop
+          ? "md:w-[calc(50%-2.5rem)] md:mr-auto"
+          : "md:w-[calc(50%-2.5rem)] md:ml-auto";
+
+        return `
+          <div data-canopy-index="${idx}" class="canopy-step-card relative pl-14 md:pl-0 flex ${isLeftOnDesktop ? "md:justify-start" : "md:justify-end"}">
+            <!-- Nó na trilha vertical -->
+            <span
+              aria-hidden="true"
+              class="canopy-node-dot absolute left-6 md:left-1/2 top-8 -translate-x-1/2 -translate-y-1/2 z-10 w-4 h-4 rounded-full bg-white border-[3px] border-[#6FA832] shadow-sm"
+            ></span>
+
+            <div class="w-full ${sideClasses} bg-white rounded-2xl border border-black/10 p-5 sm:p-6 shadow-sm flex items-center gap-4 sm:gap-5 text-left">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full ${item.circleClass} flex items-center justify-center">
+                ${item.icon}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-sans text-sm sm:text-base font-bold uppercase tracking-wider text-obsidian mb-1">${item.title}</h3>
+                <p class="text-muted text-xs sm:text-sm leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let canopyRafPending = false;
+
+    function updateCanopyTrailProgress() {
+      canopyRafPending = false;
+      const wrapper = document.getElementById("canopy-trail-wrapper");
+      const fillEl = document.getElementById("canopy-trail-fill");
+      const markerEl = document.getElementById("canopy-scroll-marker");
+      const cards = document.querySelectorAll("[data-canopy-index]");
+      if (!wrapper || !fillEl || !markerEl || cards.length === 0) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const rect = wrapper.getBoundingClientRect();
+      const totalHeight = Math.max(rect.height - 24, 1);
+
+      if (prefersReduced) {
+        fillEl.style.height = "100%";
+        markerEl.style.top = `${12 + totalHeight}px`;
+        cards.forEach((c) => {
+          c.classList.add("is-reached");
+          c.classList.remove("is-current");
+        });
+        return;
+      }
+
+      const anchorViewportY = window.innerHeight * 0.52;
+      const rawOffset = anchorViewportY - (rect.top + 12);
+      const clampedOffset = Math.max(0, Math.min(rawOffset, totalHeight));
+      const progressRatio = clampedOffset / totalHeight;
+
+      fillEl.style.height = `${(progressRatio * 100).toFixed(2)}%`;
+      markerEl.style.top = `${12 + clampedOffset}px`;
+
+      let closestIdx = 0;
+      let closestDist = Infinity;
+      const markerAbsY = rect.top + 12 + clampedOffset;
+
+      cards.forEach((card, idx) => {
+        const cRect = card.getBoundingClientRect();
+        const cardCenterY = cRect.top + cRect.height * 0.5;
+        const dist = Math.abs(cardCenterY - markerAbsY);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+        if (cardCenterY <= markerAbsY + 48 || progressRatio > 0.96) {
+          card.classList.add("is-reached");
+        } else {
+          card.classList.remove("is-reached");
+        }
+      });
+
+      cards.forEach((card, idx) => {
+        card.classList.toggle("is-current", idx === closestIdx && progressRatio > 0.01);
+      });
+    }
+
+    function scheduleCanopyTrailUpdate() {
+      if (!canopyRafPending) {
+        canopyRafPending = true;
+        window.requestAnimationFrame(updateCanopyTrailProgress);
+      }
+    }
+
+    renderCanopyTrail();
+    updateCanopyTrailProgress();
+    window.addEventListener("scroll", scheduleCanopyTrailUpdate, { passive: true });
+    window.addEventListener("resize", scheduleCanopyTrailUpdate);
+  </script>
+
+</body>
+</html>
