@@ -101,9 +101,9 @@
       </a>
 
       <nav class="hidden xl:flex items-center gap-7 text-sm font-medium tracking-wide text-white/85">
-        <a href="#edificio" class="hover:text-champagne transition-colors whitespace-nowrap">O Condomínio</a>
         <a href="#ambientes" class="hover:text-champagne transition-colors whitespace-nowrap">Ambientes</a>
-        <a href="#diferenciais" class="hover:text-champagne transition-colors whitespace-nowrap">Diferenciais</a>
+        <a href="#edificio" class="hover:text-champagne transition-colors whitespace-nowrap">O Condomínio</a>
+        <a href="#vantagens-ultimo-andar" class="hover:text-champagne transition-colors whitespace-nowrap">Diferenciais</a>
         <a href="#localizacao" class="hover:text-champagne transition-colors whitespace-nowrap">Localização</a>
         <a href="#vista-janela" class="hover:text-champagne transition-colors whitespace-nowrap">Vista da Janela</a>
         <a href="#contato" class="hover:text-champagne transition-colors whitespace-nowrap">Agendar Visita</a>
@@ -137,12 +137,12 @@
           <span>Início</span>
           <span class="text-champagne text-xs">→</span>
         </a>
-        <a href="#edificio" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
-          <span>O Condomínio</span>
-          <span class="text-champagne text-xs">→</span>
-        </a>
         <a href="#ambientes" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
           <span>Ambientes</span>
+          <span class="text-champagne text-xs">→</span>
+        </a>
+        <a href="#edificio" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
+          <span>O Condomínio</span>
           <span class="text-champagne text-xs">→</span>
         </a>
         <a href="#diferenciais" onclick="closeMobileMenu()" class="py-3 px-3 hover:text-champagne hover:bg-white/5 rounded-xl transition-colors flex items-center justify-between">
@@ -170,8 +170,8 @@
     <div class="absolute inset-0 z-0">
       <img
         id="img-hero"
-        src="img/fachada-edificio.jpg"
-        alt="Vista completa do condomínio residencial"
+        src="img/vista-entorno.jpg"
+        alt="Vista da rua e do entorno arborizado do condomínio residencial"
         class="w-full h-full object-cover object-center animate-kenburns"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-obsidian/35"></div>
@@ -180,7 +180,7 @@
 
     <label class="edit-overlay absolute top-24 right-6 z-30 bg-champagne text-obsidian font-semibold text-xs px-4 py-2 rounded-full cursor-pointer shadow-xl items-center gap-2 hover:bg-white transition">
       📷 Trocar Foto da Capa
-      <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-hero', 'img-edificio')" />
+      <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-hero')" />
     </label>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
@@ -247,6 +247,261 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR PELOS AMBIENTES INTERNOS + GARAGEM -->
+  <section id="ambientes" class="py-20 md:py-28 px-6 md:px-12 bg-alabaster">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="text-champagneDark text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Tour Completo</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-obsidian mb-4">
+          Conheça Cada Ambiente
+        </h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed">
+          Planta inteligente com excelente aproveitamento de espaço. Filtre por ambiente ou clique em qualquer foto para abrir em tela cheia.
+        </p>
+      </div>
+
+      <!-- Filtros Interativos -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-white transition-all shadow-md">
+          Todos os Espaços (6)
+        </button>
+        <button data-filter="sala" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Sala
+        </button>
+        <button data-filter="quarto" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Quarto
+        </button>
+        <button data-filter="escritorio" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Escritório
+        </button>
+        <button data-filter="cozinha" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Cozinha/Lavanderia
+        </button>
+        <button data-filter="banheiro" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Banheiro
+        </button>
+        <button data-filter="garagem" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
+          Garagem
+        </button>
+      </div>
+
+      <!-- Grade de Ambientes (cada card abre uma galeria exclusiva do próprio ambiente) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rooms-grid">
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="sala">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-sala"
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+              alt="Sala de estar ampla e iluminada"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('sala', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('sala', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="sala">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Sala
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-sala')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Sala</h3>
+              <button type="button" onclick="openRoomLightbox('sala', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Ambiente acolhedor, bem ventilado e com ótima iluminação natural, ideal para receber amigos e relaxar com conforto.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="quarto">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-quarto"
+              src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85"
+              alt="Quarto aconchegante e silencioso"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('quarto', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('quarto', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="quarto">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Quarto
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-quarto')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Quarto</h3>
+              <button type="button" onclick="openRoomLightbox('quarto', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Espaço reservado, silencioso e arejado para noites de descanso tranquilas, com excelente aproveitamento para guarda-roupa e cama.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="escritorio">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-escritorio"
+              src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=85"
+              alt="Escritório dedicado para home office"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('escritorio', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('escritorio', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="escritorio">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Escritório
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-escritorio')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Escritório</h3>
+              <button type="button" onclick="openRoomLightbox('escritorio', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Ambiente exclusivo para trabalho remoto ou estudos, garantindo foco, privacidade e organização longe da área social.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="cozinha">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-cozinha"
+              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85"
+              alt="Cozinha e lavanderia integradas"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('cozinha', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('cozinha', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="cozinha">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Cozinha
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-cozinha')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Cozinha/Lavanderia</h3>
+              <button type="button" onclick="openRoomLightbox('cozinha', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Layout funcional que integra cozinha e área de serviço no mesmo eixo, otimizando circulação, iluminação e praticidade diária.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="banheiro">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-banheiro"
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85"
+              alt="Banheiro moderno e bem acabado"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('banheiro', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('banheiro', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="banheiro">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Banheiro
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-banheiro')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Banheiro</h3>
+              <button type="button" onclick="openRoomLightbox('banheiro', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Acabamento limpo, ótimo padrão de revestimento, boa ventilação e box funcional pronto para uso imediato.
+            </p>
+          </div>
+        </article>
+
+        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="garagem">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              id="img-garagem"
+              src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85"
+              alt="Vaga de garagem no condomínio"
+              class="w-full h-full object-cover cursor-zoom-in"
+              onclick="openRoomLightbox('garagem', 0)"
+            />
+            <button
+              type="button"
+              onclick="openRoomLightbox('garagem', 0)"
+              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
+              data-room-badge="garagem">
+              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="room-photo-count">1 foto</span>
+            </button>
+            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
+              📷 Foto Garagem
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-garagem')" />
+            </label>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian">Garagem</h3>
+              <button type="button" onclick="openRoomLightbox('garagem', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
+            </div>
+            <p class="text-muted text-sm leading-relaxed">
+              Vaga dentro do perímetro murado do condomínio, totalmente coberta, com os 4 lados com correntes, oferecendo uma privacidade muito maior e proteção para o seu veículo.
+            </p>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -555,261 +810,6 @@
     </div>
   </section>
 
-  <!-- TOUR PELOS AMBIENTES INTERNOS + GARAGEM -->
-  <section id="ambientes" class="py-20 md:py-28 px-6 md:px-12 bg-alabaster">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <span class="text-champagneDark text-xs uppercase tracking-[0.25em] font-semibold block mb-3">Tour Completo</span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-obsidian mb-4">
-          Conheça Cada Ambiente
-        </h2>
-        <p class="text-muted text-sm sm:text-base leading-relaxed">
-          Planta inteligente com excelente aproveitamento de espaço. Filtre por ambiente ou clique em qualquer foto para abrir em tela cheia.
-        </p>
-      </div>
-
-      <!-- Filtros Interativos -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal" id="filter-buttons">
-        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-white transition-all shadow-md">
-          Todos os Espaços (6)
-        </button>
-        <button data-filter="sala" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
-          Sala
-        </button>
-        <button data-filter="quarto" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
-          Quarto
-        </button>
-        <button data-filter="escritorio" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
-          Escritório
-        </button>
-        <button data-filter="cozinha" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
-          Cozinha/Lavanderia
-        </button>
-        <button data-filter="banheiro" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
-          Banheiro
-        </button>
-        <button data-filter="garagem" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-sand text-obsidian hover:bg-obsidian/10 transition-all">
-          Garagem
-        </button>
-      </div>
-
-      <!-- Grade de Ambientes (cada card abre uma galeria exclusiva do próprio ambiente) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rooms-grid">
-
-        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="sala">
-          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              id="img-sala"
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
-              alt="Sala de estar ampla e iluminada"
-              class="w-full h-full object-cover cursor-zoom-in"
-              onclick="openRoomLightbox('sala', 0)"
-            />
-            <button
-              type="button"
-              onclick="openRoomLightbox('sala', 0)"
-              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
-              data-room-badge="sala">
-              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="room-photo-count">1 foto</span>
-            </button>
-            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
-              📷 Foto Sala
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-sala')" />
-            </label>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-2xl font-semibold text-obsidian">Sala</h3>
-              <button type="button" onclick="openRoomLightbox('sala', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
-            </div>
-            <p class="text-muted text-sm leading-relaxed">
-              Ambiente acolhedor, bem ventilado e com ótima iluminação natural, ideal para receber amigos e relaxar com conforto.
-            </p>
-          </div>
-        </article>
-
-        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="quarto">
-          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              id="img-quarto"
-              src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85"
-              alt="Quarto aconchegante e silencioso"
-              class="w-full h-full object-cover cursor-zoom-in"
-              onclick="openRoomLightbox('quarto', 0)"
-            />
-            <button
-              type="button"
-              onclick="openRoomLightbox('quarto', 0)"
-              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
-              data-room-badge="quarto">
-              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="room-photo-count">1 foto</span>
-            </button>
-            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
-              📷 Foto Quarto
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-quarto')" />
-            </label>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-2xl font-semibold text-obsidian">Quarto</h3>
-              <button type="button" onclick="openRoomLightbox('quarto', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
-            </div>
-            <p class="text-muted text-sm leading-relaxed">
-              Espaço reservado, silencioso e arejado para noites de descanso tranquilas, com excelente aproveitamento para guarda-roupa e cama.
-            </p>
-          </div>
-        </article>
-
-        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="escritorio">
-          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              id="img-escritorio"
-              src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1200&q=85"
-              alt="Escritório dedicado para home office"
-              class="w-full h-full object-cover cursor-zoom-in"
-              onclick="openRoomLightbox('escritorio', 0)"
-            />
-            <button
-              type="button"
-              onclick="openRoomLightbox('escritorio', 0)"
-              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
-              data-room-badge="escritorio">
-              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="room-photo-count">1 foto</span>
-            </button>
-            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
-              📷 Foto Escritório
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-escritorio')" />
-            </label>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-2xl font-semibold text-obsidian">Escritório</h3>
-              <button type="button" onclick="openRoomLightbox('escritorio', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
-            </div>
-            <p class="text-muted text-sm leading-relaxed">
-              Ambiente exclusivo para trabalho remoto ou estudos, garantindo foco, privacidade e organização longe da área social.
-            </p>
-          </div>
-        </article>
-
-        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="cozinha">
-          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              id="img-cozinha"
-              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85"
-              alt="Cozinha e lavanderia integradas"
-              class="w-full h-full object-cover cursor-zoom-in"
-              onclick="openRoomLightbox('cozinha', 0)"
-            />
-            <button
-              type="button"
-              onclick="openRoomLightbox('cozinha', 0)"
-              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
-              data-room-badge="cozinha">
-              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="room-photo-count">1 foto</span>
-            </button>
-            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
-              📷 Foto Cozinha
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-cozinha')" />
-            </label>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-2xl font-semibold text-obsidian">Cozinha/Lavanderia</h3>
-              <button type="button" onclick="openRoomLightbox('cozinha', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
-            </div>
-            <p class="text-muted text-sm leading-relaxed">
-              Layout funcional que integra cozinha e área de serviço no mesmo eixo, otimizando circulação, iluminação e praticidade diária.
-            </p>
-          </div>
-        </article>
-
-        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="banheiro">
-          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              id="img-banheiro"
-              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85"
-              alt="Banheiro moderno e bem acabado"
-              class="w-full h-full object-cover cursor-zoom-in"
-              onclick="openRoomLightbox('banheiro', 0)"
-            />
-            <button
-              type="button"
-              onclick="openRoomLightbox('banheiro', 0)"
-              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
-              data-room-badge="banheiro">
-              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="room-photo-count">1 foto</span>
-            </button>
-            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
-              📷 Foto Banheiro
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-banheiro')" />
-            </label>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-2xl font-semibold text-obsidian">Banheiro</h3>
-              <button type="button" onclick="openRoomLightbox('banheiro', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
-            </div>
-            <p class="text-muted text-sm leading-relaxed">
-              Acabamento limpo, ótimo padrão de revestimento, boa ventilação e box funcional pronto para uso imediato.
-            </p>
-          </div>
-        </article>
-
-        <article class="room-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-black/5 reveal" data-category="garagem">
-          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              id="img-garagem"
-              src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85"
-              alt="Vaga de garagem no condomínio"
-              class="w-full h-full object-cover cursor-zoom-in"
-              onclick="openRoomLightbox('garagem', 0)"
-            />
-            <button
-              type="button"
-              onclick="openRoomLightbox('garagem', 0)"
-              class="room-photo-badge absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-white text-obsidian font-semibold text-xs px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all"
-              data-room-badge="garagem">
-              <svg class="w-4 h-4 text-champagneDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="room-photo-count">1 foto</span>
-            </button>
-            <label class="edit-overlay bottom-3 right-3 z-20 bg-champagne text-obsidian font-semibold text-xs px-3 py-1.5 rounded-full cursor-pointer shadow-md items-center gap-1">
-              📷 Foto Garagem
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-garagem')" />
-            </label>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-serif text-2xl font-semibold text-obsidian">Garagem</h3>
-              <button type="button" onclick="openRoomLightbox('garagem', 0)" class="text-champagneDark hover:text-obsidian text-xs font-semibold uppercase tracking-wider">Ampliar →</button>
-            </div>
-            <p class="text-muted text-sm leading-relaxed">
-              Vaga dentro do perímetro murado do condomínio, oferecendo facilidade de manobra e proteção para o seu veículo.
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
   <!-- SUBIDA ENTRE COPAS / TRILHA VERTICAL DA VISTA PARA O VERDE -->
   <section id="vantagens-ultimo-andar" class="py-20 md:py-28 px-6 md:px-12 bg-alabaster border-t border-black/5">
     <div class="max-w-5xl mx-auto">
@@ -1060,23 +1060,47 @@
           </div>
         </div>
 
-        <form onsubmit="enviarWhatsApp(event)" class="bg-obsidian/70 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-5">
+        <form id="contact-form" onsubmit="enviarContato(event, 'whatsapp')" class="bg-obsidian/70 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-4">
           <div>
-            <label for="nome" class="block text-xs uppercase tracking-wider text-white/70 mb-2">Seu Nome</label>
+            <label for="nome" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5">Nome <span class="text-champagne">*</span></label>
             <input
               type="text"
               id="nome"
               required
-              placeholder="Ex: João Silva"
-              class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-champagne transition"
+              placeholder="Seu nome"
+              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-champagne transition text-sm"
             />
           </div>
 
           <div>
-            <label for="interesse" class="block text-xs uppercase tracking-wider text-white/70 mb-2">Como prefere prosseguir?</label>
+            <label for="email-contato" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5">E-mail <span class="text-champagne">*</span></label>
+            <input
+              type="email"
+              id="email-contato"
+              required
+              placeholder="seu@email.com"
+              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-champagne transition text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="telefone-contato" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5">Telefone <span class="text-champagne">*</span></label>
+            <input
+              type="tel"
+              id="telefone-contato"
+              required
+              maxlength="15"
+              oninput="formatarTelefoneContato(this)"
+              placeholder="(00) 00000-0000"
+              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-champagne transition text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="interesse" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5">Como prefere prosseguir?</label>
             <select
               id="interesse"
-              class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/15 text-white focus:outline-none focus:border-champagne transition"
+              class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-white focus:outline-none focus:border-champagne transition text-sm"
             >
               <option value="Agendar uma visita presencial">Agendar uma visita presencial</option>
               <option value="Saber valor e condições de pagamento">Saber valor e condições de pagamento</option>
@@ -1084,13 +1108,41 @@
             </select>
           </div>
 
-          <button
-            type="submit"
-            class="w-full bg-champagne hover:bg-champagneDark text-obsidian font-bold py-4 rounded-xl transition-all shadow-lg shadow-champagne/20 flex items-center justify-center gap-2 text-sm sm:text-base"
-          >
-            Chamar no WhatsApp Agora
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-          </button>
+          <div>
+            <label for="mensagem-contato" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5">Mensagem <span class="text-white/45 normal-case">(opcional)</span></label>
+            <textarea
+              id="mensagem-contato"
+              rows="3"
+              placeholder="Dúvidas ou informações adicionais..."
+              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-champagne transition text-sm resize-y"
+            ></textarea>
+          </div>
+
+          <div class="pt-1 space-y-2.5">
+            <span class="block text-[11px] uppercase tracking-wider text-white/55 text-center">Escolha por onde deseja enviar</span>
+            <div class="flex flex-col gap-3">
+              <button
+                type="button"
+                onclick="enviarContato(event, 'whatsapp')"
+                class="w-full bg-[#25D366] hover:bg-[#20BD5A] text-obsidian font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2 text-sm"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                Enviar por WhatsApp
+              </button>
+
+              <button
+                type="button"
+                id="btn-enviar-email"
+                onclick="enviarContato(event, 'email')"
+                class="w-full bg-champagne hover:bg-champagneDark text-obsidian font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-champagne/20 flex items-center justify-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                <span id="btn-enviar-email-label">Enviar por E-mail</span>
+              </button>
+            </div>
+
+            <div id="email-feedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center transition-all"></div>
+          </div>
         </form>
       </div>
     </div>
@@ -1429,14 +1481,102 @@
       reader.readAsDataURL(file);
     }
 
-    function enviarWhatsApp(e) {
-      e.preventDefault();
-      const seuWhatsApp = "5524999999999"; // <-- COLOQUE SEU NÚMERO AQUI (Ex: 5524988887777)
+    function formatarTelefoneContato(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 6) {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      } else if (digits.length > 2) {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length > 0) {
+        input.value = `(${digits}`;
+      }
+    }
+
+    async function enviarContato(e, canal) {
+      if (e) e.preventDefault();
+      const form = document.getElementById('contact-form');
+      if (form && !form.reportValidity()) {
+        return;
+      }
+
+      const seuWhatsApp = "5524988568563";
+      const seuEmail = "ricardo.santos@ubm.br";
+
       const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email-contato').value.trim();
+      const telefone = document.getElementById('telefone-contato').value.trim();
       const interesse = document.getElementById('interesse').value;
-      const texto = `Olá! Meu nome é ${nome}. Vi o site do apartamento à venda e gostaria de: ${interesse}.`;
-      const url = `https://wa.me/${seuWhatsApp}?text=${encodeURIComponent(texto)}`;
-      window.open(url, '_blank');
+      const mensagemExtra = document.getElementById('mensagem-contato').value.trim();
+
+      const linhas = [
+        `Olá! Tenho interesse no apartamento à venda (Condomínio João Sacchetti).`,
+        ``,
+        `• Nome: ${nome}`,
+        `• E-mail: ${email}`,
+        `• Telefone: ${telefone}`,
+        `• Objetivo: ${interesse}`
+      ];
+
+      if (mensagemExtra) {
+        linhas.push(`• Mensagem: ${mensagemExtra}`);
+      }
+
+      const corpoTexto = linhas.join('\n');
+
+      if (canal === 'email') {
+        const btnEmail = document.getElementById('btn-enviar-email');
+        const btnLabel = document.getElementById('btn-enviar-email-label');
+        const feedbackEl = document.getElementById('email-feedback');
+
+        if (btnEmail) btnEmail.disabled = true;
+        if (btnLabel) btnLabel.textContent = 'Enviando e-mail...';
+        if (feedbackEl) {
+          feedbackEl.className = 'hidden';
+          feedbackEl.textContent = '';
+        }
+
+        try {
+          const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `Interesse no Apartamento - ${nome}`,
+              _replyto: email,
+              _template: 'table',
+              Nome: nome,
+              Email: email,
+              Telefone: telefone,
+              Objetivo: interesse,
+              Mensagem: mensagemExtra || 'Sem mensagem adicional.'
+            })
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.success === 'false') {
+            throw new Error(data.message || 'Falha no envio');
+          }
+
+          if (feedbackEl) {
+            feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-center bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
+            feedbackEl.textContent = '✓ E-mail enviado com sucesso! Em breve entraremos em contato.';
+          }
+          if (form) form.reset();
+        } catch (err) {
+          if (feedbackEl) {
+            feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center bg-amber-500/15 border border-amber-400/40 text-amber-200';
+            feedbackEl.textContent = 'Não foi possível concluir o envio direto agora. Verifique sua conexão ou tente pelo WhatsApp.';
+          }
+        } finally {
+          if (btnEmail) btnEmail.disabled = false;
+          if (btnLabel) btnLabel.textContent = 'Enviar por E-mail';
+        }
+      } else {
+        const waUrl = `https://wa.me/${seuWhatsApp}?text=${encodeURIComponent(corpoTexto)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
     }
   </script>
 
@@ -1670,16 +1810,22 @@
   <script>
     const canopyAdvantages = [
       {
+        title: "Sem vizinho de cima",
+        desc: "Nada de passos, arrastar de móveis ou barulho vindo do teto.",
+        circleClass: "bg-[#3A3734] text-champagne shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M6 10v9h12v-9M9 8h6" /></svg>`
+      },
+      {
+        title: "Menos ruído de circulação",
+        desc: "Mais sossego longe do fluxo constante de escadas e áreas de passagem.",
+        circleClass: "bg-[#2C4257] text-white shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.2 5.8a9 9 0 010 12.4M11 6L7 10H4v4h3l4 4V6z" /></svg>`
+      },
+      {
         title: "Vista para o verde",
         desc: "Frente aberta para área arborizada e copas da região, trazendo respiro visual e contato com a natureza logo ao olhar.",
         circleClass: "bg-[#8CC63F] text-[#15230A] shadow-md",
         icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 5c-6.5 0-12 4.5-12 11 0 1.2.2 2.3.5 3.3 5.8-.3 11.5-4.6 11.5-14.3zM7 16c2.5-2.5 5.5-4.5 9-6" /></svg>`
-      },
-      {
-        title: "Brisa e ventilação",
-        desc: "Circulação de ar mais livre e agradável no dia a dia, deixando os ambientes sempre frescos.",
-        circleClass: "bg-[#A9D6EC] text-[#102A3C] shadow-md",
-        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a2.5 2.5 0 10-2.5-2.5M3 13h14.5a2.5 2.5 0 11-2.5 2.5M6 17h7.5a2 2 0 11-2 2" /></svg>`
       },
       {
         title: "Mais luz natural",
@@ -1688,22 +1834,16 @@
         icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path stroke-linecap="round" d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>`
       },
       {
-        title: "Sem vizinho de cima",
-        desc: "Nada de passos, arrastar de móveis ou barulho vindo do teto.",
-        circleClass: "bg-[#3A3734] text-champagne shadow-md",
-        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M6 10v9h12v-9M9 8h6" /></svg>`
+        title: "Brisa e ventilação",
+        desc: "Circulação de ar mais livre e agradável no dia a dia, deixando os ambientes sempre frescos.",
+        circleClass: "bg-[#A9D6EC] text-[#102A3C] shadow-md",
+        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a2.5 2.5 0 10-2.5-2.5M3 13h14.5a2.5 2.5 0 11-2.5 2.5M6 17h7.5a2 2 0 11-2 2" /></svg>`
       },
       {
         title: "Mais privacidade",
         desc: "Ninguém olhando de cima para as janelas, garantindo uma rotina mais reservada.",
         circleClass: "bg-[#C5A059] text-obsidian shadow-md",
         icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5l7 3v5.5c0 4.5-2.95 8.1-7 9.5-4.05-1.4-7-5-7-9.5V6.5l7-3z" /></svg>`
-      },
-      {
-        title: "Menos ruído de circulação",
-        desc: "Mais sossego longe do fluxo constante de escadas e áreas de passagem.",
-        circleClass: "bg-[#2C4257] text-white shadow-md",
-        icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.2 5.8a9 9 0 010 12.4M11 6L7 10H4v4h3l4 4V6z" /></svg>`
       }
     ];
 
