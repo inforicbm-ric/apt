@@ -1477,6 +1477,7 @@
           const iframe = document.createElement('iframe');
           iframe.name = iframeName;
           iframe.id = iframeName;
+          iframe.src = 'about:blank';
           iframe.setAttribute('aria-hidden', 'true');
           iframe.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0;bottom:0;right:0;';
 
@@ -1496,7 +1497,7 @@
           });
 
           let concluido = false;
-          let loadCount = 0;
+          let formularioSubmetido = false;
 
           const cleanup = () => {
             setTimeout(() => {
@@ -1513,13 +1514,10 @@
             }
           };
 
-          // Aguarda a resposta real do servidor FormSubmit carregar no iframe (sem timer artificial curto)
+          // Só escuta o load APÓS o about:blank inicial já ter carregado e o POST ter sido realmente disparado
           iframe.addEventListener('load', () => {
-            loadCount += 1;
-            // Ignora qualquer load inicial em branco antes do POST ser enviado
-            if (loadCount >= 1 && tempForm.dataset.submitted === 'true') {
-              finalizarSucesso();
-            }
+            if (!formularioSubmetido) return;
+            finalizarSucesso();
           });
 
           iframe.addEventListener('error', () => {
@@ -1532,8 +1530,12 @@
 
           document.body.appendChild(iframe);
           document.body.appendChild(tempForm);
-          tempForm.dataset.submitted = 'true';
-          HTMLFormElement.prototype.submit.call(tempForm);
+
+          // Aguarda um pequeno ciclo para o about:blank inicial do iframe concluir antes de submeter o POST
+          setTimeout(() => {
+            formularioSubmetido = true;
+            HTMLFormElement.prototype.submit.call(tempForm);
+          }, 150);
         } catch (err) {
           reject(err);
         }
@@ -1575,48 +1577,48 @@
         const feedbackEl = document.getElementById('email-feedback');
 
         if (btnEmail) btnEmail.disabled = true;
-        if (btnLabel) btnLabel.textContent = 'Enviando e-mail...';
+        if (btnLabel) btnLabel.textContent = 'Enviando e-mail... (aguarde)';
         if (feedbackEl) {
           feedbackEl.className = 'hidden';
           feedbackEl.textContent = '';
         }
 
-        const payload = {
-          name: nome,
-          email: email,
-          Telefone: telefone,
-          message: mensagemExtra || 'Sem mensagem adicional.',
-          _subject: `Interesse no Apartamento - ${nome}`,
-          _replyto: email,
-          _template: 'table',
-          _captcha: 'false'
-        };
+        const formData = new FormData();
+        formData.append('name', nome);
+        formData.append('email', email);
+        formData.append('Telefone', telefone);
+        formData.append('message', mensagemExtra || 'Sem mensagem adicional.');
+        formData.append('_subject', `Interesse no Apartamento - ${nome}`);
+        formData.append('_replyto', email);
+        formData.append('_template', 'table');
+        formData.append('_captcha', 'false');
+
+        const payloadObj = Object.fromEntries(formData.entries());
 
         try {
-          // Tenta primeiro via endpoint AJAX oficial do FormSubmit e aguarda a resposta real do servidor
+          // Tenta via endpoint AJAX oficial do FormSubmit e aguarda a resposta real do servidor
           let enviadoAjax = false;
-          try {
-            const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify(payload)
-            });
+          const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json'
+            },
+            body: formData
+          }).catch(() => null);
 
-            if (resp.ok) {
-              const data = await resp.json().catch(() => ({}));
-              if (data && (data.success === 'true' || data.success === true)) {
-                enviadoAjax = true;
-              }
+          if (resp) {
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data && (data.success === 'true' || data.success === true)) {
+              enviadoAjax = true;
+            } else if (data && data.message) {
+              // Se o FormSubmit exigir ativação do e-mail ou informar motivo específico, exibe na tela
+              throw new Error(data.message);
             }
-          } catch (_) {
-            // Se o navegador/CORS bloquear o fetch (ex.: arquivo local file://), usa o POST nativo abaixo
           }
 
           if (!enviadoAjax) {
-            await enviarViaFormNativo(seuEmail, payload);
+            // Fallback via formulário POST nativo no iframe aguardando a resposta do servidor
+            await enviarViaFormNativo(seuEmail, payloadObj);
           }
 
           if (feedbackEl) {
