@@ -1038,7 +1038,7 @@
             Gostou do apartamento? Vamos conversar.
           </h2>
           <p class="text-white/75 text-sm sm:text-base leading-relaxed mb-8">
-            Preencha seu nome ou clique direto no botão abaixo para falar pelo WhatsApp e receber mais detalhes, localização exata e horários disponíveis para visita.
+            Preencha suas informações abaixo para falar pelo WhatsApp ou E-mail e receber mais detalhes, localização exata e horários disponíveis para visita.
           </p>
 
           <div class="space-y-4 text-sm text-white/80">
@@ -1496,6 +1496,8 @@
           });
 
           let concluido = false;
+          let loadCount = 0;
+
           const cleanup = () => {
             setTimeout(() => {
               if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
@@ -1506,26 +1508,23 @@
           const finalizarSucesso = () => {
             if (!concluido) {
               concluido = true;
-              clearTimeout(timer);
               cleanup();
               resolve();
             }
           };
 
-          // Tempo real de processamento do servidor FormSubmit + envio de e-mail antes de confirmar
-          const timer = setTimeout(() => {
-            finalizarSucesso();
-          }, 5500);
-
+          // Aguarda a resposta real do servidor FormSubmit carregar no iframe (sem timer artificial curto)
           iframe.addEventListener('load', () => {
-            // Aguarda um curto respiro para garantir que a resposta do FormSubmit foi processada
-            setTimeout(finalizarSucesso, 1200);
+            loadCount += 1;
+            // Ignora qualquer load inicial em branco antes do POST ser enviado
+            if (loadCount >= 1 && tempForm.dataset.submitted === 'true') {
+              finalizarSucesso();
+            }
           });
 
           iframe.addEventListener('error', () => {
             if (!concluido) {
               concluido = true;
-              clearTimeout(timer);
               cleanup();
               reject(new Error('Falha de rede no envio do formulário'));
             }
@@ -1533,6 +1532,7 @@
 
           document.body.appendChild(iframe);
           document.body.appendChild(tempForm);
+          tempForm.dataset.submitted = 'true';
           HTMLFormElement.prototype.submit.call(tempForm);
         } catch (err) {
           reject(err);
@@ -1593,8 +1593,31 @@
         };
 
         try {
-          // Envio via formulário POST nativo no iframe oculto (mesmo mecanismo do envio tradicional do FormSubmit)
-          await enviarViaFormNativo(seuEmail, payload);
+          // Tenta primeiro via endpoint AJAX oficial do FormSubmit e aguarda a resposta real do servidor
+          let enviadoAjax = false;
+          try {
+            const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+
+            if (resp.ok) {
+              const data = await resp.json().catch(() => ({}));
+              if (data && (data.success === 'true' || data.success === true)) {
+                enviadoAjax = true;
+              }
+            }
+          } catch (_) {
+            // Se o navegador/CORS bloquear o fetch (ex.: arquivo local file://), usa o POST nativo abaixo
+          }
+
+          if (!enviadoAjax) {
+            await enviarViaFormNativo(seuEmail, payload);
+          }
 
           if (feedbackEl) {
             feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-center bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
