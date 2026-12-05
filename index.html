@@ -890,7 +890,7 @@
             <div class="border-t border-black/10 pt-5 space-y-3.5 text-sm">
               <div class="flex items-start gap-3">
                 <span class="w-7 h-7 rounded-full bg-champagne/20 text-champagneDark flex items-center justify-center shrink-0 mt-0.5 font-semibold text-xs">01</span>
-                <p class="text-obsidian/85 leading-relaxed">Acesso por rua asfaltada no bairro Colônia Santo Antônio, com boa circulação e proximidade a serviços do dia a dia.</p>
+                <p class="text-obsidian/85 leading-relaxed">Excelente ponto de referência ao lado do Estádio Leão do Sul.</p>
               </div>
               <div class="flex items-start gap-3">
                 <span class="w-7 h-7 rounded-full bg-champagne/20 text-champagneDark flex items-center justify-center shrink-0 mt-0.5 font-semibold text-xs">02</span>
@@ -1583,26 +1583,28 @@
           feedbackEl.textContent = '';
         }
 
-        const formData = new FormData();
-        formData.append('name', nome);
-        formData.append('email', email);
-        formData.append('Telefone', telefone);
-        formData.append('message', mensagemExtra || 'Sem mensagem adicional.');
-        formData.append('_subject', `Interesse no Apartamento - ${nome}`);
-        formData.append('_replyto', email);
-        formData.append('_template', 'table');
-        formData.append('_captcha', 'false');
+        const payloadJson = {
+          name: nome,
+          email: email,
+          Telefone: telefone,
+          message: mensagemExtra || 'Sem mensagem adicional.',
+          _subject: `Interesse no Apartamento - ${nome}`,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false'
+        };
 
-        const payloadObj = Object.fromEntries(formData.entries());
+        const mailtoFallbackUrl = `mailto:${seuEmail}?subject=${encodeURIComponent(`Interesse no Apartamento - ${nome}`)}&body=${encodeURIComponent(corpoTexto)}`;
 
         try {
-          // Envia via endpoint AJAX oficial do FormSubmit e aguarda a resposta real do servidor
+          // Envio JSON síncrono no FormSubmit AJAX (aguarda o processamento completo do servidor)
           const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
             method: 'POST',
             headers: {
+              'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: formData
+            body: JSON.stringify(payloadJson)
           });
 
           const data = await resp.json().catch(() => ({}));
@@ -1614,13 +1616,18 @@
 
           if (feedbackEl) {
             feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-center bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
-            feedbackEl.textContent = `✓ E-mail enviado com sucesso para ${seuEmail}! Em breve entraremos em contato.`;
+            feedbackEl.textContent = '✓ E-mail enviado com sucesso! Em breve entraremos em contato.';
           }
           if (form) form.reset();
         } catch (err) {
           if (feedbackEl) {
-            feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center bg-amber-500/15 border border-amber-400/40 text-amber-200';
-            feedbackEl.textContent = `Falha no envio do e-mail (${err.message || 'sem resposta do servidor'}). Se persistir, envie pelo WhatsApp.`;
+            feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center bg-amber-500/15 border border-amber-400/40 text-amber-200 space-y-2';
+            feedbackEl.innerHTML = `
+              <p>Não foi possível enviar automaticamente (${err.message || 'sem resposta do servidor'}).</p>
+              <a href="${mailtoFallbackUrl}" class="inline-block underline font-semibold text-champagne hover:text-white">
+                Abrir direto no aplicativo de E-mail do celular →
+              </a>
+            `;
           }
         } finally {
           if (btnEmail) btnEmail.disabled = false;
