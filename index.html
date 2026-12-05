@@ -1596,40 +1596,31 @@
         const payloadObj = Object.fromEntries(formData.entries());
 
         try {
-          // Tenta via endpoint AJAX oficial do FormSubmit e aguarda a resposta real do servidor
-          let enviadoAjax = false;
+          // Envia via endpoint AJAX oficial do FormSubmit e aguarda a resposta real do servidor
           const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
             method: 'POST',
             headers: {
               'Accept': 'application/json'
             },
             body: formData
-          }).catch(() => null);
+          });
 
-          if (resp) {
-            const data = await resp.json().catch(() => ({}));
-            if (resp.ok && data && (data.success === 'true' || data.success === true)) {
-              enviadoAjax = true;
-            } else if (data && data.message) {
-              // Se o FormSubmit exigir ativação do e-mail ou informar motivo específico, exibe na tela
-              throw new Error(data.message);
-            }
-          }
+          const data = await resp.json().catch(() => ({}));
 
-          if (!enviadoAjax) {
-            // Fallback via formulário POST nativo no iframe aguardando a resposta do servidor
-            await enviarViaFormNativo(seuEmail, payloadObj);
+          if (!resp.ok || !(data && (data.success === 'true' || data.success === true))) {
+            const detalheServidor = (data && data.message) ? data.message : `HTTP ${resp.status}`;
+            throw new Error(detalheServidor);
           }
 
           if (feedbackEl) {
             feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-center bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
-            feedbackEl.textContent = '✓ E-mail enviado com sucesso! Em breve entraremos em contato.';
+            feedbackEl.textContent = `✓ E-mail enviado com sucesso para ${seuEmail}! Em breve entraremos em contato.`;
           }
           if (form) form.reset();
         } catch (err) {
           if (feedbackEl) {
             feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center bg-amber-500/15 border border-amber-400/40 text-amber-200';
-            feedbackEl.textContent = `Não foi possível concluir o envio agora (${err.message || 'falha de rede'}). Tente novamente ou envie pelo WhatsApp.`;
+            feedbackEl.textContent = `Falha no envio do e-mail (${err.message || 'sem resposta do servidor'}). Se persistir, envie pelo WhatsApp.`;
           }
         } finally {
           if (btnEmail) btnEmail.disabled = false;
