@@ -1459,6 +1459,18 @@
       reader.readAsDataURL(file);
     }
 
+    function copiarMensagemContato(btn) {
+      const texto = window._ultimaMensagemContato || '';
+      if (!texto) return;
+      const orig = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          btn.textContent = '✓ Mensagem copiada!';
+          setTimeout(() => { btn.textContent = orig; }, 2200);
+        }).catch(() => {});
+      }
+    }
+
     function formatarTelefoneContato(input) {
       let digits = input.value.replace(/\D/g, '').slice(0, 11);
       if (digits.length > 6) {
@@ -1572,67 +1584,50 @@
       const corpoTexto = linhas.join('\n');
 
       if (canal === 'email') {
-        const btnEmail = document.getElementById('btn-enviar-email');
-        const btnLabel = document.getElementById('btn-enviar-email-label');
         const feedbackEl = document.getElementById('email-feedback');
+        const assuntoEmail = `Interesse no Apartamento - ${nome}`;
+        const mailtoUrl = `mailto:${seuEmail}?subject=${encodeURIComponent(assuntoEmail)}&body=${encodeURIComponent(corpoTexto)}`;
+        const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(seuEmail)}&su=${encodeURIComponent(assuntoEmail)}&body=${encodeURIComponent(corpoTexto)}`;
 
-        if (btnEmail) btnEmail.disabled = true;
-        if (btnLabel) btnLabel.textContent = 'Enviando e-mail... (aguarde)';
-        if (feedbackEl) {
-          feedbackEl.className = 'hidden';
-          feedbackEl.textContent = '';
-        }
-
-        const payloadJson = {
-          name: nome,
-          email: email,
-          Telefone: telefone,
-          message: mensagemExtra || 'Sem mensagem adicional.',
-          _subject: `Interesse no Apartamento - ${nome}`,
-          _replyto: email,
-          _template: 'table',
-          _captcha: 'false'
-        };
-
-        const mailtoFallbackUrl = `mailto:${seuEmail}?subject=${encodeURIComponent(`Interesse no Apartamento - ${nome}`)}&body=${encodeURIComponent(corpoTexto)}`;
-
+        // Dispara também em segundo plano via FormSubmit (caso o servidor aceite sem travar a tela)
         try {
-          // Envio JSON síncrono no FormSubmit AJAX (aguarda o processamento completo do servidor)
-          const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(seuEmail)}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payloadJson)
-          });
+          enviarViaFormNativo(seuEmail, {
+            name: nome,
+            email: email,
+            Telefone: telefone,
+            message: mensagemExtra || 'Sem mensagem adicional.',
+            _subject: assuntoEmail,
+            _replyto: email,
+            _template: 'table',
+            _captcha: 'false'
+          }).catch(() => {});
+        } catch (_) {}
 
-          const data = await resp.json().catch(() => ({}));
-
-          if (!resp.ok || !(data && (data.success === 'true' || data.success === true))) {
-            const detalheServidor = (data && data.message) ? data.message : `HTTP ${resp.status}`;
-            throw new Error(detalheServidor);
-          }
-
-          if (feedbackEl) {
-            feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-center bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
-            feedbackEl.textContent = '✓ E-mail enviado com sucesso! Em breve entraremos em contato.';
-          }
-          if (form) form.reset();
-        } catch (err) {
-          if (feedbackEl) {
-            feedbackEl.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center bg-amber-500/15 border border-amber-400/40 text-amber-200 space-y-2';
-            feedbackEl.innerHTML = `
-              <p>Não foi possível enviar automaticamente (${err.message || 'sem resposta do servidor'}).</p>
-              <a href="${mailtoFallbackUrl}" class="inline-block underline font-semibold text-champagne hover:text-white">
-                Abrir direto no aplicativo de E-mail do celular →
+        if (feedbackEl) {
+          feedbackEl.className = 'rounded-2xl p-4 text-xs sm:text-sm text-left bg-emerald-500/15 border border-emerald-400/40 text-emerald-100 space-y-3';
+          feedbackEl.innerHTML = `
+            <p class="font-semibold text-emerald-300 text-center">✓ Mensagem pronta para envio!</p>
+            <p class="text-white/80 text-xs text-center leading-relaxed">
+              Caso seu aplicativo de e-mail não tenha aberto automaticamente, escolha uma das opções abaixo com tudo já preenchido:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <a href="${mailtoUrl}" class="w-full py-2.5 px-3 rounded-xl bg-champagne hover:bg-champagneDark text-obsidian font-bold text-xs text-center transition">
+                ✉️ Abrir App de E-mail
               </a>
-            `;
-          }
-        } finally {
-          if (btnEmail) btnEmail.disabled = false;
-          if (btnLabel) btnLabel.textContent = 'Enviar por E-mail';
+              <a href="${gmailWebUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs text-center border border-white/15 transition">
+                🌐 Abrir no Gmail Web
+              </a>
+            </div>
+            <button type="button" onclick="copiarMensagemContato(this)" class="w-full py-2 px-3 rounded-xl bg-black/30 hover:bg-black/50 text-white/85 text-xs font-medium border border-white/10 transition">
+              📋 Copiar texto da mensagem
+            </button>
+          `;
         }
+
+        window._ultimaMensagemContato = `Para: ${seuEmail}\nAssunto: ${assuntoEmail}\n\n${corpoTexto}`;
+
+        // Abre imediatamente o aplicativo de e-mail nativo do celular/computador
+        window.location.href = mailtoUrl;
       } else {
         const waUrl = `https://wa.me/${seuWhatsApp}?text=${encodeURIComponent(corpoTexto)}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
