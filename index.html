@@ -535,7 +535,7 @@
             <div
               id="condo-slide-counter"
               class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-white text-xs sm:text-sm font-semibold tracking-wider shadow-lg">
-              1 / 3
+              1 / 4
             </div>
 
             <!-- Botões anterior / próxima -->
@@ -599,6 +599,19 @@
                   id="img-entorno"
                   src="img/vista-entorno.jpg"
                   alt="Miniatura Vista da Rua & Entorno"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <button
+                type="button"
+                onclick="setCondoSlide(3)"
+                data-condo-thumb="3"
+                class="condo-thumb relative shrink-0 w-28 sm:w-36 aspect-[16/10] rounded-lg overflow-hidden border-2 border-white/15 opacity-60 hover:opacity-100 transition-all">
+                <img
+                  id="img-por-do-sol"
+                  src="img/por-do-sol-condominio.jpg"
+                  alt="Miniatura Pôr do Sol ao lado do Condomínio"
                   class="w-full h-full object-cover"
                 />
               </button>
@@ -1266,9 +1279,10 @@
     // Grupos separados de Lightbox:
     // 1) As 3 fotos externas (Fachada, Vista Aérea e Vista da Rua/Entorno)
     const buildingGallery = [
-      { id: 'img-edificio', title: 'Fachada & Perímetro Murado — Vista da Rua (1/3)' },
-      { id: 'img-aerea', title: 'Vista Aérea & Implantação do Condomínio (2/3)' },
-      { id: 'img-entorno', title: 'Acesso pela Rua & Entorno Arborizado (3/3)' }
+      { id: 'img-edificio', title: 'Fachada & Perímetro Murado — Vista da Rua (1/4)' },
+      { id: 'img-aerea', title: 'Vista Aérea & Implantação do Condomínio (2/4)' },
+      { id: 'img-entorno', title: 'Acesso pela Rua & Entorno Arborizado (3/4)' },
+      { id: 'img-por-do-sol', title: 'Pôr do Sol registrado no dia 07/12/2026 em frente ao Condomínio (4/4)' }
     ];
 
     // 2) Galeria exclusiva por ambiente: basta adicionar ou trocar URLs/arquivos
@@ -1639,18 +1653,23 @@
     const condoSlides = [
       {
         thumbImgId: 'img-edificio',
-        title: 'Fachada & Perímetro Murado — Vista da Rua (1/3)',
+        title: 'Fachada & Perímetro Murado — Vista da Rua (1/4)',
         alt: 'Fachada completa do condomínio vista da rua'
       },
       {
         thumbImgId: 'img-aerea',
-        title: 'Vista Aérea & Implantação do Condomínio (2/3)',
+        title: 'Vista Aérea & Implantação do Condomínio (2/4)',
         alt: 'Vista aérea completa do condomínio e entorno'
       },
       {
         thumbImgId: 'img-entorno',
-        title: 'Acesso pela Rua & Entorno Arborizado (3/3)',
+        title: 'Acesso pela Rua & Entorno Arborizado (3/4)',
         alt: 'Vista da rua de acesso e entorno arborizado do condomínio'
+      },
+      {
+        thumbImgId: 'img-por-do-sol',
+        title: 'Pôr do Sol registrado no dia 07/12/2026 em frente ao Condomínio (4/4)',
+        alt: 'Pôr do sol na rua ao lado do condomínio'
       }
     ];
 
